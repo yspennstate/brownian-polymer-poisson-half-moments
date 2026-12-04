@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24847035
+
 Comets and Cosco defined directional critical inverse temperatures for the Brownian polymer in a Poisson environment
 through half moments of normalised point-to-point partition functions, and conjectured that these coincide with the
 weak/strong disorder thresholds. They also recalled the long-standing conjecture that the local limit theorem holds in
