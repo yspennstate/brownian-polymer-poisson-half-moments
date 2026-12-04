@@ -1,0 +1,1197 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+% additional macros for this paper
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tube}{\mathcal V}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\rev}{\overleftarrow{\theta}}
+\newcommand{\bbeta}{\bar\beta}
+\newcommand{\one}{\mathbf 1}
+
+\begin{document}
+
+\title[Directional half moments for Brownian polymers]{Directional half moments for the Brownian polymer in a
+Poisson environment}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60K37, 82D60, 60G55}
+\keywords{directed polymer, Poisson environment, weak disorder, point-to-point partition function, local limit
+theorem}
+
+\begin{abstract}
+Comets and Cosco defined directional critical inverse temperatures for the Brownian polymer in a Poisson
+environment through half moments of normalised point-to-point partition functions, and conjectured that these
+coincide with the weak/strong disorder thresholds. They also recalled the long-standing conjecture that the local limit
+theorem holds in the whole weak disorder region. We prove that $\lim_{t\to\infty}\Ee[V_t(x_t)^{1/2}]=(\Ee[W_\infty^{1/2}])^2$ at every inverse temperature and
+for every family of endpoints $x_t$. Here $V_t(x)$ is the normalised point-to-point partition function and $W_\infty$ is
+the limit of the normalised point-to-level partition function. This proves the conjecture on the thresholds. In weak disorder we
+prove a local limit theorem in $L^p$ for some $p>1$, with endpoint factors on disjoint time windows. We also show that
+in dimension $d\ge3$ the $L^1$ form with two infinite, overlapping endpoint factors fails at some points of the weak
+disorder region.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The Brownian polymer in a Poisson environment is a Brownian path in $\R^d$ that is rewarded or penalised for each
+point of a space-time Poisson process that it passes near. The model was introduced by Nobuo Yoshida as a polymer
+model and first appears in~\cite{CY05}; see~\cite[Section~2.1]{CC}. Comets and Cosco survey it in~\cite{CC}. We recall the definitions of
+\cite[Sections~2--4]{CC}.
+
+Let $d\ge1$, $\nu>0$, $r>0$ and $\beta\in\R$. The environment $\omega=\sum_i\delta_{(t_i,x_i)}$ is a Poisson point
+process on $(0,\infty)\times\R^d$ with intensity $\nu\,ds\,dx$. We write $\Pp$ for its law and $\Ee$ for the
+expectation with respect to it. Let $v_d$ be the volume of the unit ball of $\R^d$ and $\varrho=v_d^{-1/d}r$.
+For $y\in\R^d$ let $U(y)$ be the closed Euclidean ball of radius $\varrho$ centred at $y$, so its volume is $r^d$. Let
+$B=(B_s)_{s\ge0}$ be a Brownian motion in $\R^d$ started at $0$; we write $P$ for its law and $E$ for the expectation
+with respect to it. For a path $B$ and a time interval $I$ the \emph{tube} of $B$ over $I$ is
+$\tube_I(B)=\{(s,y):s\in I,\ y\in U(B_s)\}$, and $\tube_t(B)=\tube_{(0,t]}(B)$. Put $\lambda=e^\beta-1$ and
+\[
+e_I(B)=\exp\bigl(\beta\,\omega(\tube_I(B))-\lambda\nu r^d|I|\bigr),\qquad e_t(B)=e_{(0,t]}(B),
+\]
+where $|I|$ is the length of $I$. The \emph{normalised point-to-level partition function} is $W_t=E[e_t(B)]$. It is
+the partition function $Z_t$ of~\cite[(2.1.6)]{CC} divided by its mean $\Ee Z_t=e^{\lambda\nu r^dt}$
+\cite[(2.4.13) and (3.1.1)]{CC}. It is a positive c\`adl\`ag martingale with mean one, so it converges almost surely to
+a limit $W_\infty$. Either $W_\infty>0$ almost surely (\emph{weak disorder}) or $W_\infty=0$ almost surely
+(\emph{strong disorder})~\cite[Theorem~3.1.1 and Definition~3.1.2]{CC}. There are $\bbeta_c^-\in[-\infty,0]$ and
+$\bbeta_c^+\in[0,\infty]$ such that weak disorder holds for $\beta\in(\bbeta_c^-,\bbeta_c^+)\cup\{0\}$ and strong
+disorder holds for $\beta\notin[\bbeta_c^-,\bbeta_c^+]$~\cite[Theorem~3.1.3]{CC}.
+
+For $t>0$ and $x\in\R^d$ let $E^{t,x}$ be the expectation with respect to a Brownian bridge $(B_s)_{0\le s\le t}$ from
+$(0,0)$ to $(t,x)$. The \emph{normalised point-to-point partition function} is
+\[
+V_t(x)=E^{t,x}[e_t(B)].
+\]
+It is the partition function $Z_t(\omega,\beta;x)$ of~\cite[(4.1.1)]{CC} divided by its mean $e^{\lambda\nu r^dt}$. With
+the heat kernel $\rho(t,x)=(2\pi t)^{-d/2}e^{-|x|^2/2t}$ one has $W_t=\int\rho(t,x)V_t(x)\,dx$~\cite[(4.1.2)]{CC}.
+
+\subsection*{The question}
+For $t\ge0$ and $x\in\R^d$, the \emph{time reversal} $\rev_{t,x}\omega=\sum_i\delta_{(t-t_i,x_i-x)}$ looks at the
+environment backwards in time from the point $(t,x)$~\cite[(4.3.12)]{CC}. The \emph{$L^2$-region} is the set of
+$\beta$ with $\sup_t\Ee W_t^2<\infty$~\cite[Theorem~3.3.1 and Definition~3.3.2]{CC}; it contains
+$(\beta_2^-,\beta_2^+)\cup\{0\}$ and is disjoint from $\R\setminus[\beta_2^-,\beta_2^+]$, for some $\beta_2^-\in[-\infty,0]$
+and $\beta_2^+\in[0,\infty]$. An infinite backward factor $W_\infty\circ\rev_{t,x}$ uses points of the environment at
+all times before $t$, including negative times. So for it we extend $\omega$ to a Poisson point process on
+$\R\times\R^d$ with intensity $\nu\,ds\,dx$ (a \emph{two-sided environment}); $W_t$ and $V_t(x)$ only use its points
+in $(0,t]\times\R^d$, and $W_\infty\circ\rev_{t,x}$ uses its points at times $t_i<t$. (In the one-sided environment,
+$W_u\circ\rev_{t,x}=W_t\circ\rev_{t,x}\,e^{-\lambda\nu r^d(u-t)}$ for $u\ge t$, so the infinite factor would be $0$ or
+$+\infty$ when $\beta\ne0$.) Vargas's local limit theorem~\cite{Var}, stated as~\cite[Theorem~4.3.1]{CC}, says that
+for $\beta\in(\beta_2^-,\beta_2^+)$ (printed as $(-\beta_2^-,\beta_2^+)$ in~\cite{CC}) the point-to-point partition
+function factorises,
+\begin{equation}\label{eq:llt}
+V_t(x)=W_\infty\times W_\infty\circ\rev_{t,x}+\mathcal E_t(x),\qquad \sup_{|x|\le A\sqrt t}\Ee|\mathcal E_t(x)|\to0,
+\end{equation}
+for every $A>0$, and that the same holds in $L^2$ with $W_\infty$ replaced by $W_{\ell_t}$ for $\ell_t\to\infty$ with
+$\ell_t=o(t^a)$, $a<1/2$. We read~\eqref{eq:llt} in the two-sided environment. The display~\cite[(4.3.13)]{CC} is written with the
+unnormalised $Z_t(\omega,\beta;x)$; since
+$\Ee Z_t(\omega,\beta;x)=e^{\lambda\nu r^dt}$, the normalised form~\eqref{eq:llt} is the meaningful one. The discrete
+analogue is due to Sina\u\i~\cite{Sin}; see~\cite[Section~4.3]{CC}.
+
+Comets and Cosco formulate the first of two conjectures in~\cite[Conjecture~4.3.2]{CC} and recall the second, which
+they describe as long-standing. The first defines directional critical inverse temperatures, for a direction
+$\xi\in\R^d$,
+\begin{equation}\label{eq:dir}
+\bbeta_c^{+,\mathrm{dir}}=\sup\bigl\{\beta\ge0:\lim_t\Ee\bigl[(W_t^{\mathrm{dir},\xi})^{1/2}\bigr]>0\bigr\},\qquad
+\bbeta_c^{-,\mathrm{dir}}=\inf\bigl\{\beta\le0:\lim_t\Ee\bigl[(W_t^{\mathrm{dir},\xi})^{1/2}\bigr]>0\bigr\},
+\end{equation}
+\cite[(4.3.14)]{CC}, and conjectures that $\bbeta_c^\pm=\bbeta_c^{\pm,\mathrm{dir}}$. The quantity
+$W_t^{\mathrm{dir},\xi}$ is the point-to-point partition function in direction $\xi$, normalised to have mean one; we
+read it as $V_t(t\xi)$. The second conjecture, described in~\cite[Conjecture~4.3.2]{CC} as ``a long standing
+conjecture'', is that the local limit theorem~\eqref{eq:llt} holds in the whole weak disorder region. Comets and Cosco
+note that the second conjecture would imply the first.
+
+\subsection*{What was known}
+Comets and Cosco record that the directional thresholds lie between the $L^2$ thresholds and the free-energy
+thresholds, $\bbeta_c^{+,\mathrm{dir}}\in[\beta_2^+,\beta_c^+]$ and $\bbeta_c^{-,\mathrm{dir}}\in[\beta_c^-,\beta_2^-]$
+\cite[p.~23]{CC}. Jensen's inequality in $W_t=\int\rho(t,x)V_t(x)\,dx$ gives one half of the first conjecture:
+$\Ee V_t(0)^{1/2}\le\Ee W_t^{1/2}$, and the right side tends to $0$ in strong disorder (this is the strong-disorder part
+of the proof of Theorem~\ref{thm:half} below). So the directional limit exists and vanishes in strong disorder, which
+gives $\bbeta_c^{+,\mathrm{dir}}\le\bbeta_c^+$ and $\bbeta_c^{-,\mathrm{dir}}\ge\bbeta_c^-$. For $\beta\in(\beta_2^-,\beta_2^+)$, \eqref{eq:llt} shows that the directional limit is positive, which gives
+$\bbeta_c^{+,\mathrm{dir}}\ge\beta_2^+$ and $\bbeta_c^{-,\mathrm{dir}}\le\beta_2^-$. The other half, positivity of the
+directional limit at every point of weak disorder, is the new content of Theorem~\ref{thm:half} and
+Corollary~\ref{cor:thresholds}; as far as we know it was not known outside the $L^2$-region for this model.
+
+For directed polymers on $\Z^d$ with an environment bounded above, weak disorder implies $\sup_n\Ee W_n^q<\infty$ for
+some $q>1$, where $W_n$ is the normalised partition function of the lattice model; this is~\cite[Theorem~B]{Jun21}, quoted there from~\cite[Theorem~1.1]{Jun22}. Junk adds that analogous
+results hold for a Brownian polymer in a marked Poisson environment~\cite[Section~2.2, Theorem~B]{Jun21}. In that
+model the Poisson process has intensity one, the balls have volume one, the marks are not almost surely constant, and
+$\beta\ge0$~\cite[Sections~1 and~2.1]{Jun21}. The present model has constant marks, intensity $\nu$, balls of volume
+$r^d$ and $\beta\in\R$, so it is not covered as stated. Section~\ref{sec:gain} gives a self-contained proof.
+
+For directed polymers on $\Z^d$, Junk and Lacoin prove a local limit theorem in $L^p$ for every $\beta\ge0$ up to and
+including the threshold between weak and strong disorder, and every $p\in[1,p^*(\beta))$, where $p^*(\beta)$ is the supremum of the
+$q>1$ with $\sup_n\Ee W_n^q<\infty$~\cite[Theorem~1]{JL}. The two endpoint factors use the environment in disjoint time
+windows, which makes them independent~\cite[Remark~2]{JL}. Junk proves this earlier for $d\ge3$ under the extra
+conditions $p^*(\beta)>1+2/d$ and $p<2\wedge p^*(\beta)$, in a restricted range of endpoints and window
+lengths~\cite[Theorem~1.1 and Corollary~1.6]{Jun23}. The proof
+of~\cite[Theorem~1]{JL} removes the environment in a macroscopic time slice by partial annealing, factorises the
+resulting partition function, and shows by an inductive inequality that the removal changes the $p$-th moment
+little~\cite[Section~2.1, Propositions~5 and~6]{JL}. Erasing the environment in a slice is one of the main ideas of the
+proof of~\cite[Theorem~1.1]{Jun23}; see~\cite[Section~1.4]{Jun23} and~\cite[Section~2.1]{JL}. Sections~\ref{sec:slice}
+and~\ref{sec:proofs} adapt the scheme of~\cite[Section~2]{JL} to the Brownian path and the Poisson environment.
+
+\subsection*{Results}
+For $\xi\in\R^d$ let $\tau_\xi\omega=\sum_i\delta_{(t_i,x_i+t_i\xi)}$ be the \emph{shear} of the environment
+\cite[(4.1.4)]{CC}.
+
+\begin{theorem}\label{thm:half}
+Let $d\ge1$, $\nu>0$, $r>0$ and $\beta\in\R$. For every family $(x_t)_{t>0}$ of points of $\R^d$,
+\[
+\lim_{t\to\infty}\Ee\bigl[V_t(x_t)^{1/2}\bigr]=\bigl(\Ee\bigl[W_\infty^{1/2}\bigr]\bigr)^2 .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:thresholds}
+For every $\xi\in\R^d$ and every $\beta\in\R$ the limit in~\eqref{eq:dir} exists, with $W_t^{\mathrm{dir},\xi}=V_t(t\xi)$.
+It is positive if and only if $\beta$ is in weak disorder. Consequently $\bbeta_c^{+,\mathrm{dir}}=\bbeta_c^+$ and
+$\bbeta_c^{-,\mathrm{dir}}=\bbeta_c^-$, including the cases where these values are infinite.
+\end{corollary}
+
+So the first conjecture of~\cite[Conjecture~4.3.2]{CC} holds. No relation between the weak/strong disorder thresholds
+$\bbeta_c^\pm$ and the free-energy thresholds $\beta_c^\pm$ of~\cite[Theorem~2.5.1]{CC} is used; their equality is a
+separate open question~\cite[Remark~3.4.4]{CC}. For directed polymers on $\Z^d$ with $\beta\ge0$, the corresponding
+equality of the weak/strong disorder and free-energy thresholds is proved for $d\ge3$ and environments bounded above
+in~\cite[Theorem~2.2]{JLsd}, and for general environments and random walks with i.i.d.\ increments whose tail
+decays at least polynomially in~\cite[Theorem~2.1]{JLcp}; neither paper treats the Brownian polymer in a Poisson environment.
+
+In weak disorder there is $q>1$ with $\sup_t\Ee W_t^q<\infty$ (Proposition~\ref{prop:gain}; compare~\cite[Theorem~B]{Jun21} on $\Z^d$). The
+next theorem is a local
+limit theorem in $L^p$ with endpoint factors on disjoint time windows.
+
+\begin{theorem}\label{thm:llt}
+Assume weak disorder. Let $q\in(1,2]$ satisfy $\sup_t\Ee W_t^q<\infty$, and let $1<p<q$. Let $l_t,k_t\ge0$ be
+deterministic, with $l_t\to\infty$, $k_t\to\infty$ and $l_t+k_t\le t$. Then
+\begin{enumerate}
+\item[(i)] $\displaystyle\sup_{x\in\R^d}\Ee\bigl|V_t(x)-W_{l_t}(\tau_{-x/t}\omega)\,W_{k_t}(\tau_{x/t}\rev_{t,x}\omega)
+\bigr|^p\to0$;
+\item[(ii)] for every family $\varepsilon_t\to0$, $\displaystyle\sup_{|x|\le\varepsilon_tt}\Ee\bigl|V_t(x)-W_{l_t}(\omega)
+\,W_{k_t}(\rev_{t,x}\omega)\bigr|^p\to0$. In particular this holds uniformly in $|x|\le A\sqrt t$ for every $A>0$.
+\end{enumerate}
+\end{theorem}
+
+For factors with infinite horizon we use the two-sided environment introduced before~\eqref{eq:llt}.
+
+\begin{corollary}\label{cor:prob}
+In the setting of Theorem~\ref{thm:llt}, with a two-sided environment,
+\[
+\sup_{|x|\le\varepsilon_tt}\Ee|V_t(x)-W_\infty\,W_\infty\circ\rev_{t,x}|^{p/2}\to0 .
+\]
+In particular $V_t(x_t)-W_\infty\,W_\infty\circ\rev_{t,x_t}\to0$ in probability whenever $x_t=o(t)$.
+\end{corollary}
+
+The $L^1$ form~\eqref{eq:llt} of the second conjecture, with two infinite factors that both use the environment in
+$(0,t)$, is false in part of the weak disorder region.
+
+\begin{theorem}\label{thm:overlap}
+Let $d\ge3$, $r>0$, $p_0\in(1+2/d,2)$ and $\upsilon\in(p_0,2)$. There is $\lambda_0$ such that the following holds for every
+$\lambda\ge\lambda_0$, with $\nu=\lambda^{-\upsilon}$ and $\beta=\log(1+\lambda)$.
+\begin{enumerate}
+\item[(a)] $\sup_t\Ee W_t^{p_0}<\infty$. In particular $\beta$ is in weak disorder.
+\item[(b)] There is $c>0$ with $\Ee[W_t\cdot W_t\circ\rev_{t,0}]\ge e^{ct}$ for all $t>0$.
+\item[(c)] In a two-sided environment, let $\Pi_t$ be any of $W_\infty\cdot W_\infty\circ\rev_{t,0}$,
+$W_\infty\cdot W_t\circ\rev_{t,0}$ and $W_t\cdot W_\infty\circ\rev_{t,0}$. Then $\Ee\Pi_t=\Ee[W_t\cdot
+W_t\circ\rev_{t,0}]$, and $\Ee|V_t(0)-\Pi_t|\ge e^{ct}-1$.
+\end{enumerate}
+For $d=3$, $r=1$, $p_0=7/4$, $\lambda=2^{96}$ and $\nu=2^{-180}$, the conclusions (a)--(c) hold with
+$c=512-9\pi^2/\varrho^2>281$, where $\varrho=(3/(4\pi))^{1/3}$.
+\end{theorem}
+
+At the points of Theorem~\ref{thm:overlap}, Theorem~\ref{thm:llt} and Corollary~\ref{cor:prob} still apply. So the
+factorisation holds in $L^p$ with disjoint windows and in probability with infinite factors, but not in $L^1$ with
+infinite factors. These points are outside the $L^2$-region, by the Cauchy--Schwarz inequality and (b). On $\Z^d$,
+local limit theorems with endpoint factors on disjoint windows hold under the condition $p^*(\beta)>1+2/d$
+\cite[Theorem~1.1 and Corollary~1.6]{Jun23} and in the whole weak disorder region~\cite[Theorem~1]{JL}.
+Theorem~\ref{thm:overlap} does not contradict their analogues for the present model: its points satisfy
+$\sup_t\Ee W_t^{p_0}<\infty$ with $p_0>1+2/d$, and Theorem~\ref{thm:llt} and Corollary~\ref{cor:prob} hold there. The
+obstruction concerns only the $L^1$ norm of products of overlapping infinite
+factors.
+
+\subsection*{How the proofs go}
+Section~\ref{sec:prelim} collects the tools: Poisson identities, the Markov property, the shear, time reversal, and the
+endpoint central limit theorem of~\cite[Theorem~7.2.2]{CC}. Section~\ref{sec:gain} proves that $W_t$ is bounded in some
+$L^q$, $q>1$, in weak disorder. The proof stops $W$ when it first exceeds a level $L$; at that time $W$ is at most
+$\max(1,e^\beta)L$, because a single Poisson point multiplies $W$ by a factor between $\min(1,e^\beta)$ and $\max(1,e^\beta)$.
+Section~\ref{sec:slice} proves $\sup_t\Ee V_t(0)^p<\infty$. We replace the environment in the time slab
+$((1/2-\delta)t,t/2]$ by its average. Pairs of paths whose tubes do not meet in the slab do not feel the change. Pairs
+whose tubes meet must have nearby positions at time $(1/2-\delta)t$; since the endpoint of the polymer spreads out on
+the scale $\sqrt t$ in weak disorder, these pairs carry a small part of the second moment. This yields a recursive
+inequality between times $t$ and $t/2$. Section~\ref{sec:proofs} turns the moment gain at the erased slab into an
+$L^p$ approximation, by a Taylor bound for $x\mapsto x^p$. The shear moves general endpoints to $0$, and a
+Cameron--Martin estimate removes the drift for $x=o(t)$. Theorem~\ref{thm:half} follows from
+$|\sqrt u-\sqrt v|\le\sqrt{|u-v|}$ in weak disorder, and from Jensen's inequality in strong disorder.
+Section~\ref{sec:overlap} proves Theorem~\ref{thm:overlap}. Part (a) bounds the Poisson chaos expansion of $W_t$ in
+$L^{p_0}$. Part (b) uses the exact formula for $\Ee[W_t\cdot W_t\circ\rev_{t,0}]$: it rewards two independent Brownian
+paths for the time their tubes overlap, and confining both paths near the origin earns more than it costs.
+
+The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Conventions}
+For a set $I\subseteq\R$ we write $\omega_I$ for the restriction of $\omega$ to $I\times\R^d$, and
+$\G_t=\sigma(\omega_{(0,t]})$. Almost surely no two points of $\omega$ have the same time, and a fixed time carries no
+point; indeed each bounded box contains finitely many points with independent uniform positions. So open and closed
+time intervals give the same counts $\omega(\tube_I(B))$ almost surely, and we use this without comment. A
+\emph{path event} at time $s$ is an event $D\in\sigma(B_u:u\le s)$. For such $D$ and $t\ge s$ we put
+\begin{gather*}
+W_t(D)=E[e_t(B)\one_D],\qquad \varpi_t^D(dy)=E[e_t(B)\one_D;\,B_t\in dy],\\
+U_t(D,x)=\rho(t,x)E^{t,x}[e_t(B)\one_D].
+\end{gather*}
+We drop $D$ when $D$ is the sure event. Thus $\varpi_t$ is the endpoint measure with total mass $W_t$, and $U_t(x)=\rho(t,x)V_t(x)$
+is its density, because the Brownian motion conditioned on $B_t=x$ is the bridge to $(t,x)$. When $W_t>0$ let
+$\mu_t=\varpi_t/W_t$ be the polymer endpoint distribution. For $s\ge0$ and $y\in\R^d$ let
+$\theta_{s,y}\omega=\sum_{i:t_i>s}\delta_{(t_i-s,x_i-y)}$ be the space-time shift.
+
+\subsection{Poisson identities}
+
+\begin{lemma}\label{lem:poisson}
+Let $A,A'\subseteq(0,\infty)\times\R^d$ be measurable with finite Lebesgue measure, and put
+$f(A)=\exp(\beta\omega(A)-\lambda\nu|A|)$.
+\begin{enumerate}
+\item[(a)] $\Ee f(A)=1$, and for $q\ge1$, $\Ee f(A)^q=\exp\bigl(\nu|A|(e^{q\beta}-1-q\lambda)\bigr)$.
+\item[(b)] $\Ee[f(A)f(A')]=\exp(\nu\lambda^2|A\cap A'|)$. In particular $\Ee[f(A)f(A')]=1$ if $A\cap A'=\varnothing$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), $\omega(A)$ is Poisson with mean $\nu|A|$, so $\Ee e^{q\beta\omega(A)}=\exp(\nu|A|(e^{q\beta}-1))$; this is
+also the case $h=q\beta\one_A$ of~\cite[(2.2.7)]{CC}. For (b), $\omega(A)+\omega(A')=2\omega(A\cap A')+\omega(A\triangle
+A')$, and the two terms are independent Poisson variables. Hence $\Ee e^{\beta(\omega(A)+\omega(A'))}=\exp(\nu
+|A\cap A'|(e^{2\beta}-1)+\nu|A\triangle A'|\lambda)$. Since $|A|+|A'|=2|A\cap A'|+|A\triangle A'|$ and
+$e^{2\beta}-1-2\lambda=\lambda^2$, the claim follows. The same computation is~\cite[(3.3.24)]{CC}.
+\end{proof}
+
+For a path $B$ and an interval $I$, the tube has measure $|\tube_I(B)|=r^d|I|$. Put
+$\kappa_q=\nu r^d(e^{q\beta}-1-q\lambda)$ for $q\ge1$; then $\kappa_q\ge0$ by Bernoulli's inequality
+$(1+\lambda)^q\ge1+q\lambda$, and $\kappa_2=\nu r^d\lambda^2$.
+
+\begin{lemma}\label{lem:finite}
+For $q\ge1$, $t>0$ and $x\in\R^d$: $\Ee W_t^q\le e^{\kappa_qt}$ and $\Ee V_t(x)^q\le e^{\kappa_qt}$. Also $\Ee V_t(x)=1$.
+\end{lemma}
+
+\begin{proof}
+By Jensen's inequality for the path expectation, $W_t^q\le E[e_t(B)^q]$. By Fubini and Lemma~\ref{lem:poisson}(a) with
+$A=\tube_t(B)$, $\Ee E[e_t(B)^q]=e^{\kappa_qt}$. The same argument with $E^{t,x}$ gives the bound for $V_t(x)$, and
+the case $q=1$ gives $\Ee V_t(x)=1$.
+\end{proof}
+
+\subsection{Markov property}
+
+\begin{lemma}\label{lem:markov}
+Let $0\le s\le t$ and let $D$ be a path event at time $s$. Then, almost surely, for every $x\in\R^d$,
+\begin{align}
+W_t(D)&=\int\varpi_s^D(dy)\,W_{t-s}(\theta_{s,y}\omega),\label{eq:markovW}\\
+U_t(D,x)&=\int\varpi_s^D(dy)\,U_{t-s}(x-y)(\theta_{s,y}\omega).\label{eq:markovU}
+\end{align}
+The random field $(y,z)\mapsto U_{t-s}(z)(\theta_{s,y}\omega)$ is measurable with respect to $\omega_{(s,t]}$, hence
+independent of $\G_s$, and for fixed $y,z$ it has the law of $U_{t-s}(z)$. The same holds for $W_{t-s}(\theta_{s,y}\omega)$.
+\end{lemma}
+
+\begin{proof}
+Write $\tilde B_u=B_{s+u}-B_s$. A point $(t_i,x_i)$ lies in $\tube_{(s,t]}(B)$ if and only if $(t_i-s,x_i-B_s)$ lies in
+$\tube_{t-s}(\tilde B)$. Hence $e_t(B)=e_s(B)\,e_{t-s}(\tilde B)(\theta_{s,B_s}\omega)$. Under $P$, $\tilde B$ is a
+Brownian motion independent of $(B_u)_{u\le s}$; conditioning on $(B_u)_{u\le s}$ gives~\eqref{eq:markovW}; this is
+the identity~\cite[(3.1.6)]{CC}. For~\eqref{eq:markovU}, under the bridge $E^{t,x}$ the position $B_s$ has density
+$\rho(s,y)\rho(t-s,x-y)/\rho(t,x)$, and given $B_s=y$ the two pieces of the path are independent bridges from $(0,0)$ to
+$(s,y)$ and from $(s,y)$ to $(t,x)$. Multiplying by $\rho(t,x)$ gives~\eqref{eq:markovU}. The measurability statement
+holds because $\theta_{s,y}\omega$ restricted to $(0,t-s]$ only uses $\omega_{(s,t]}$, and $\theta_{s,y}\omega$ is a
+Poisson process with intensity $\nu\,du\,dz$ on $(0,\infty)\times\R^d$.
+\end{proof}
+
+\subsection{Shear and time reversal}
+For $\xi\in\R^d$ the map $(s,y)\mapsto(s,y+s\xi)$ preserves Lebesgue measure and each time slab, so $\tau_\xi\omega$ is
+again a Poisson process with intensity $\nu\,ds\,dx$, and $(\tau_\xi\omega)_I$ is a function of $\omega_I$ for every
+interval $I$. For $h\in\R^d$ and $L\ge0$ let $\mathcal D_{h,L}(B)=\exp(h\cdot B_L-L|h|^2/2)$ be the Cameron--Martin
+density of Brownian motion with drift $h$ on $[0,L]$.
+
+\begin{lemma}\label{lem:shear}
+Let $\xi\in\R^d$, $t>0$ and $L\ge0$.
+\begin{enumerate}
+\item[(i)] $V_t(t\xi)(\omega)=V_t(0)(\tau_{-\xi}\omega)$ for every $\omega$.
+\item[(ii)] The law of $V_t(x)$ does not depend on $x$. In particular, with $m(t)=\Ee V_t(0)^p$ for a fixed $p\ge1$,
+$\Ee U_t(x)^p=\rho(t,x)^pm(t)\le\rho(t,0)^pm(t)$.
+\item[(iii)] $W_L(\tau_\xi\omega)=E[e_L(B)(\omega)\,\mathcal D_{-\xi,L}(B)]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a set $A$ of space-time points, $(\tau_{\xi}\omega)(A)=\omega(\tau_{-\xi}A)$, where $\tau_{-\xi}A=\{(s,y-s\xi):(s,y)\in
+A\}$. The tube of the path $u\mapsto B_u+u\xi$ is $\{(s,y+s\xi):(s,y)\in\tube(B)\}$. For (i): under $E^{t,t\xi}$ the
+path $B_u-u\xi$ is a bridge from $(0,0)$ to $(t,0)$, and $\omega(\tube_t(B))=\omega(\tube_t(B-\xi\cdot)+\xi\cdot)
+=(\tau_{-\xi}\omega)(\tube_t(B-\xi\,\cdot))$, where $\cdot$ stands for the time variable. This is~\cite[(4.1.5)]{CC}
+with the sign of $\xi$ corrected: there the right side is written $Z_t(\tau_\xi\circ\omega,\beta;0)$, but
+$\omega(\tau_\xi A)=(\tau_{-\xi}\omega)(A)$ with the definition~\cite[(4.1.4)]{CC}.
+Part (ii) follows from (i) and the invariance of the law of $\omega$ under $\tau_{-\xi}$, together with
+$U_t(x)=\rho(t,x)V_t(x)$. For (iii), $(\tau_\xi\omega)(\tube_L(B))=\omega(\tube_L(B-\xi\,\cdot))$, and by the
+Cameron--Martin formula, as used in~\cite[Section~4.2]{CC}, the law of $(B_u-u\xi)_{u\le L}$ has density
+$\mathcal D_{-\xi,L}$ with respect to $P$; compare~\cite[(4.2.7)]{CC}.
+\end{proof}
+
+\begin{lemma}\label{lem:reverse}
+Let $t>0$ and $x\in\R^d$.
+\begin{enumerate}
+\item[(i)] For $0<k\le t$, $W_k(\rev_{t,x}\omega)$ is measurable with respect to $\omega_{[t-k,t)}$, and the process
+$(W_u(\rev_{t,x}\omega))_{0\le u\le t}$ has the law of $(W_u)_{0\le u\le t}$.
+\item[(ii)] For $0\le b<t$, almost surely, as measures in $z$,
+\[
+\rho(t-b,z)\,E^{(b,z)\to(t,0)}[e_{(b,t]}(B)]\,dz=\varpi_{t-b}(\rev_{t,0}\omega)(dz),
+\]
+where $E^{(b,z)\to(t,0)}$ is the expectation for a Brownian bridge from $(b,z)$ to $(t,0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The map $(s,y)\mapsto(t-s,y-x)$ maps $(0,t)\times\R^d$ onto itself and preserves Lebesgue measure. So
+$(\rev_{t,x}\omega)_{(0,t)}$ is a Poisson process with intensity $\nu\,ds\,dx$, and $W_u(\rev_{t,x}\omega)$ for $u\le
+t$ only uses it; the points with $t-t_i\in(0,k]$ are those with $t_i\in[t-k,t)$. This gives (i). For (ii), reverse the
+path: $R_u=B_{t-u}$, $0\le u\le t-b$. Under the bridge from $(b,z)$ to $(t,0)$, $R$ is a bridge from $(0,0)$ to
+$(t-b,z)$. A point $(t_i,x_i)$ with $t_i\in(b,t]$ lies in $\tube_{(b,t]}(B)$ if and only if $(t-t_i,x_i)$ lies in
+$\tube_{[0,t-b)}(R)$. Since $\rho(t-b,z)=\rho(t-b,-z)$, the left side is $U_{t-b}(z)(\rev_{t,0}\omega)\,dz$, which is
+the right side.
+\end{proof}
+
+\subsection{Weak disorder and the endpoint}
+We use the following facts from~\cite{CC}. In weak disorder, $(W_t)$ is uniformly integrable, and $W_t=\Ee[W_\infty|\G_t]$
+\cite[Proposition~3.2.2]{CC}. In weak disorder, for every $\mathbf c\in\R^d$,
+\begin{equation}\label{eq:clt}
+\int e^{\mathbf c\cdot y/\sqrt t}\,\mu_t(dy)\to e^{|\mathbf c|^2/2}\quad\text{in probability as }t\to\infty
+\end{equation}
+\cite[Theorem~7.2.2]{CC}. For $\alpha>0$ let $\mathcal N_\alpha$ be the centred Gaussian law on $\R^d$ with covariance
+$\alpha I$.
+
+\begin{lemma}\label{lem:endpoint}
+Assume weak disorder. Let $\alpha\in(0,1]$, and for each $t$ let $\mu'_t$ be a random probability measure with the law of
+$\mu_{\alpha t}$ (as a random measure). Put $\pi_t(A)=\mu'_t(\sqrt t A)$. Every sequence $t_n\to\infty$ has a
+subsequence along which $\pi_{t_n}\to\mathcal N_\alpha$ weakly, almost surely.
+\end{lemma}
+
+\begin{proof}
+Put $\hat\pi_n(A)=\mu'_{t_n}(\sqrt{\alpha t_n}A)$. By~\eqref{eq:clt} at time $\alpha t_n$, and since convergence in
+probability to a constant only depends on the laws, $\int e^{\mathbf c\cdot y}\hat\pi_n(dy)\to e^{|\mathbf c|^2/2}$ in probability for
+every $\mathbf c$. By a diagonal argument there is a subsequence, still written $(t_n)$, and an event of probability one on
+which this convergence holds for every $\mathbf c\in\mathbb Q^d$. Fix an outcome in this event. Taking $\mathbf c=\pm\mathbf u_i$ (the unit vectors) shows that
+$\sup_n\int e^{|y_i|}\hat\pi_n(dy)<\infty$ for each coordinate $i$, so $(\hat\pi_n)$ is tight. Let $\pi$ be a weak limit
+point. For $\mathbf c\in\mathbb Q^d$, $\sup_n\int e^{2\mathbf c\cdot y}\hat\pi_n(dy)<\infty$, so $e^{\mathbf c\cdot y}$ is uniformly integrable
+along the subsequence and $\int e^{\mathbf c\cdot y}\pi(dy)=e^{|\mathbf c|^2/2}$. The function $\mathbf c\mapsto\int e^{\mathbf c\cdot y}\pi(dy)$ is
+convex and finite on $\mathbb Q^d$, hence finite on $\R^d$ and continuous there; so it equals $e^{|\mathbf c|^2/2}$ for every
+$\mathbf c\in\R^d$. Since $\int e^{\mathbf c\cdot y}\pi(dy)<\infty$ for every real $\mathbf c$, dominated convergence
+shows that $\mathbf z\mapsto\int e^{\mathbf z\cdot y}\pi(dy)$ is holomorphic in each coordinate of $\mathbf z\in\mathbb
+C^d$ (with $|e^{\mathbf z\cdot y}|=e^{\mathrm{Re}\,\mathbf z\cdot y}$). It agrees with the entire function
+$e^{\mathbf z\cdot\mathbf z/2}$ on $\R^d$, hence, one coordinate at a time, on $\mathbb C^d$. At $\mathbf z=i\theta$,
+$\theta\in\R^d$, this says that the characteristic function of $\pi$ is $e^{-|\theta|^2/2}$, so $\pi=\mathcal N_1$. Hence
+$\hat\pi_n\to\mathcal N_1$, and $\pi_{t_n}$, the image of $\hat\pi_n$ under $y\mapsto\sqrt\alpha y$, converges to
+$\mathcal N_\alpha$.
+\end{proof}
+
+\begin{lemma}\label{lem:cubes}
+Assume weak disorder. Let $\alpha\in[1/4,1]$, $\eta>0$, and $Q_z=\eta\sqrt t\,(z+[-2,2)^d)$ for $z\in\Z^d$. Let
+$S_t=\sup_z\mu_{\alpha t}(Q_z)$. Then for every $\zeta>0$, $\Pp(S_t>4^d\eta^d+\zeta)\to0$ as $t\to\infty$.
+\end{lemma}
+
+\begin{proof}
+It suffices to show that every sequence $t_n\to\infty$ has a subsequence along which $\limsup_nS_{t_n}\le4^d\eta^d$
+almost surely. Take the subsequence of Lemma~\ref{lem:endpoint} with $\mu'_t=\mu_{\alpha t}$. The rescaled cubes
+$\hat Q_z=\eta(z+[-2,2)^d)$ do not depend on $t$, and $S_{t_n}=\sup_z\pi_{t_n}(\hat Q_z)$. Each cube has a
+$\mathcal N_\alpha$-null boundary and $\mathcal N_\alpha$-mass at most $(2\pi\alpha)^{-d/2}(4\eta)^d\le4^d\eta^d$, since
+$2\pi\alpha\ge\pi/2>1$. Let $\zeta>0$ and choose $\Lambda$ with $\mathcal N_\alpha(\Gamma_\Lambda)<\zeta$, where
+$\Gamma_\Lambda=\{y:|y|_\infty\ge \Lambda\}$ is closed. Only finitely many cubes meet $(-\Lambda,\Lambda)^d$, and for these
+$\pi_{t_n}(\hat Q_z)\to\mathcal N_\alpha(\hat Q_z)$. The other cubes lie in $\Gamma_\Lambda$, and $\limsup_n\pi_{t_n}(\Gamma_\Lambda)\le
+\mathcal N_\alpha(\Gamma_\Lambda)<\zeta$. Hence $\limsup_nS_{t_n}\le\max(4^d\eta^d,\zeta)$ for every $\zeta>0$.
+\end{proof}
+
+\section{Moment gain in weak disorder}\label{sec:gain}
+
+On $\Z^d$ with an environment bounded above, a bound of this kind is~\cite[Theorem~B]{Jun21}; the Poisson model
+of~\cite{Jun21} differs from the present one (see the introduction). We give a self-contained proof. It stops $W$ at
+its first passage above a level and uses that the overshoot at that time is bounded. The overshoot bound of Step~2 is
+the analogue, for the Poisson environment, of the bound by an explicit constant times $A$ for the partition function at
+the first time it reaches a level $A$, which holds on $\Z^d$ for environments bounded above~\cite[Section~2.3,
+(2.11)]{JL24}.
+
+\begin{proposition}\label{prop:gain}
+Assume weak disorder. There is $q\in(1,2]$ with $C_q:=\sup_t\Ee W_t^q<\infty$. For $1\le u\le q$ put
+$C_u=\sup_t\Ee W_t^u$; then $C_u\le C_q$. For $1\le u<q$ the family $(W_t^u)_t$ is uniformly integrable, $W_t\to
+W_\infty$ in $L^u$, and $\Ee W_\infty^u=\lim_t\Ee W_t^u$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: jumps.} Let $K=\max(1,e^\beta)$. We claim that almost surely $W_s\le KW_{s-}$ for every $s>0$. For a path
+$B$ let $e_{s-}(B)=\exp(\beta\omega(\tube_{(0,s)}(B))-\lambda\nu r^ds)$. As $u\uparrow s$, $e_u(B)\to e_{s-}(B)$, and
+$e_u(B)\le\exp(|\beta|\omega(\tube_s(B))+|\lambda|\nu r^ds)$. The path expectation of this bound is almost surely
+finite, because its $\Ee$-expectation is $\exp(\nu r^ds(e^{|\beta|}-1)+|\lambda|\nu r^ds)$ by the Poisson
+formula~\cite[(2.2.7)]{CC} and Fubini. So $W_{s-}=E[e_{s-}(B)]$ by
+dominated convergence. If no point of $\omega$ has time $s$, then $e_s(B)=e_{s-}(B)$ for every path. If $(s,x)$ is the
+point at time $s$, then $e_s(B)=e_{s-}(B)(1+\lambda\one\{x\in U(B_s)\})$, and the last factor is $1$ or $e^\beta$, hence
+at most $K$. Taking the path expectation proves the claim; compare the jump formula in~\cite[Section~5.2]{CC}.
+
+\emph{Step 2: the overshoot.} For $L>1$ let $\sigma_L=\inf\{u\ge0:W_u>L\}$. Since $W$ is right-continuous,
+$\{\sigma_L<u\}=\bigcup_{v\in\mathbb Q\cap[0,u)}\{W_v>L\}\in\G_u$ for every $u$. On $\{\sigma_L<\infty\}$,
+$W_{\sigma_L}\ge L$ by right-continuity, $W_{\sigma_L-}\le L$ because $W_u\le L$ for $u<\sigma_L$ and $W_0=1<L$, and
+therefore $L\le W_{\sigma_L}\le KL$ by Step~1. Let $\sigma_n=2^{-n}(\lfloor2^n\sigma_L\rfloor+1)$ (and $\sigma_n=\infty$
+when $\sigma_L=\infty$). Then $\sigma_n>\sigma_L$, $\sigma_n\downarrow\sigma_L$, $\sigma_n$ takes dyadic values, and
+$\{\sigma_n=j2^{-n}\}=\{\sigma_L<j2^{-n}\}\setminus\{\sigma_L<(j-1)2^{-n}\}\in\G_{j2^{-n}}$. In weak disorder
+$W_u=\Ee[W_\infty|\G_u]$~\cite[Proposition~3.2.2]{CC}, so $\Ee[W_\infty;\sigma_n=u]=\Ee[W_u;\sigma_n=u]$ for each
+dyadic $u$. Summing over $u$, $\Ee[W_\infty;\sigma_L<\infty]=\Ee[W_{\sigma_n};\sigma_L<\infty]$. As $n\to\infty$,
+$W_{\sigma_n}\to W_{\sigma_L}$ by right-continuity, and Fatou's lemma gives
+\[
+L\,\Pp(\sigma_L<\infty)\le\Ee[W_{\sigma_L};\sigma_L<\infty]\le\Ee[W_\infty;\sigma_L<\infty].
+\]
+Since $W$ converges almost surely, $\sup_uW_u<\infty$ almost surely, so $\Pp(\sigma_L<\infty)\to0$ as $L\to\infty$. As
+$W_\infty\in L^1$, the right side tends to $0$. Hence $L\,\Pp(\sigma_L<\infty)\to0$.
+
+\emph{Step 3: a recursive bound.} Fix $T>0$ and $q\in(1,2]$. All moments below are finite by Lemma~\ref{lem:finite}.
+We show
+\begin{equation}\label{eq:gainrec}
+\Ee W_T^q\le L^q+(KL)^q\,\Pp(\sigma_L<\infty)\,\Ee W_T^q .
+\end{equation}
+On $\{\sigma_L>T\}$, $W_T\le L$. On $\{\sigma_L=T\}$, $W_T=W_{\sigma_L}\le KL$, and $\Ee W_T^q\ge(\Ee W_T)^q=1$, so
+$\Ee[W_T^q;\sigma_L=T]\le(KL)^q\Pp(\sigma_L=T)\Ee W_T^q$. It remains to treat $\{\sigma_L<T\}$, with the dyadic
+times $\sigma_n$ of Step~2. Fix a dyadic $u\le T$. On $\{\sigma_n=u\}$,
+\eqref{eq:markovW} and Jensen's inequality for the probability measure $\mu_u$ give
+\[
+W_T^q\le W_u^q\int\mu_u(dy)\,W_{T-u}(\theta_{u,y}\omega)^q .
+\]
+Conditioning on $\G_u$ and using Lemma~\ref{lem:markov}, $\Ee[W_T^q;\sigma_n=u]\le\Ee[W_u^q;\sigma_n=u]\,\Ee
+W_{T-u}^q$. Since $W^q$ is a submartingale, $\Ee W_{T-u}^q\le\Ee W_T^q$. Summing over $u$,
+\[
+\Ee[W_T^q;\sigma_n\le T]\le\Ee[W_{\sigma_n}^q;\sigma_n\le T]\,\Ee W_T^q .
+\]
+As $n\to\infty$, $\{\sigma_n\le T\}$ increases to $\{\sigma_L<T\}$, and $W_{\sigma_n}\to W_{\sigma_L}$ by
+right-continuity. The variables $W_{\sigma_n}^q\one\{\sigma_n\le T\}$ are bounded by $\sup_{u\le T}W_u^q$, which is
+integrable by Doob's maximal inequality~\cite[Chapter~1, Theorem~3.8]{KS}. By monotone and dominated convergence,
+$\Ee[W_T^q;\sigma_L<T]\le\Ee[W_{\sigma_L}^q;\sigma_L<T]\,\Ee W_T^q\le(KL)^q\Pp(\sigma_L<T)\,\Ee W_T^q$. Adding the
+three parts gives~\eqref{eq:gainrec}.
+
+\emph{Step 4: choice of $L$ and $q$.} By Step~2 choose $L>1$ with $KL\,\Pp(\sigma_L<\infty)\le1/4$. Then choose
+$q\in(1,2]$ with $(KL)^{q-1}\le2$. The coefficient in~\eqref{eq:gainrec} is
+$(KL)^{q-1}\cdot KL\,\Pp(\sigma_L<\infty)\le1/2$. Since $\Ee W_T^q<\infty$, \eqref{eq:gainrec} gives $\Ee W_T^q\le2L^q$
+for every $T$.
+
+For the remaining statements: $(\Ee W_t^u)^{1/u}\le(\Ee W_t^q)^{1/q}$ and $C_q\ge1$ give $C_u\le C_q^{u/q}\le C_q$.
+For $u<q$, boundedness in $L^q$ gives uniform integrability of $W_t^u$, and $W_t\to W_\infty$ almost surely; so the
+convergence holds in $L^u$ and the moments converge.
+\end{proof}
+
+From now on, in weak disorder, we fix any $q\in(1,2]$ with $C_q<\infty$ (Proposition~\ref{prop:gain} gives one) and
+$p\in(1,q)$. The proofs below use only $C_q<\infty$ and $p<q$; for such $q$ the last statements of
+Proposition~\ref{prop:gain} hold by the same argument. Then $p<2$, $C_p\le C_q$,
+and for $1\le u\le q$ we write $\|X\|_u=(\Ee|X|^u)^{1/u}$. Let
+\[
+\mathsf d(u)=\sup_{u'\ge u}\|W_{u'}-W_\infty\|_p ,
+\]
+so $\mathsf d(u)\to0$ as $u\to\infty$ and $\|W_u-W_{u'}\|_p\le2\mathsf d(\min(u,u'))$.
+
+\section{The point-to-point partition function is bounded in $L^p$}\label{sec:slice}
+
+This section and Section~\ref{sec:proofs} follow the scheme of~\cite[Section~2]{JL} for $\Z^d$:
+Lemma~\ref{lem:restricted} corresponds to~\cite[Lemma~7]{JL}, Lemma~\ref{lem:G} to~\cite[(12)--(13)]{JL},
+Proposition~\ref{prop:slice} to~\cite[Proposition~6]{JL} and its proof in~\cite[Section~4.1]{JL},
+Theorem~\ref{thm:lp} to~\cite[(21)--(22)]{JL}, and Lemma~\ref{lem:taylor} is an inequality of the type
+of~\cite[Lemma~8]{JL}.
+
+Assume weak disorder. Let $m(t)=\Ee V_t(0)^p$ and $M(t)=\sup_x\Ee U_t(x)^p$. By Lemma~\ref{lem:shear}(ii),
+$M(t)=\rho(t,0)^pm(t)=(2\pi t)^{-dp/2}m(t)$.
+
+\begin{lemma}\label{lem:restricted}
+\begin{enumerate}
+\item[(a)] Let $0\le s\le t$, $D$ a path event at time $s$, and $x\in\R^d$. Then $\Ee U_t(D,x)^p\le M(t-s)\,\Ee W_s(D)^p$.
+\item[(b)] Let $0\le s'\le s$ and $D$ a path event at time $s'$. Then $\Ee W_s(D)^p\le C_p\,\Ee W_{s'}(D)^p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $W_s(D)=0$ both sides of~\eqref{eq:markovU} vanish. Otherwise $\varpi_s^D/W_s(D)$ is a probability measure, and
+Jensen's inequality in~\eqref{eq:markovU} gives
+\[
+U_t(D,x)^p\le W_s(D)^{p-1}\int\varpi_s^D(dy)\,U_{t-s}(x-y)(\theta_{s,y}\omega)^p .
+\]
+The measure $W_s(D)^{p-1}\varpi^D_s$ is $\G_s$-measurable. By Lemma~\ref{lem:markov}, conditioning on $\G_s$ replaces
+$U_{t-s}(x-y)(\theta_{s,y}\omega)^p$ by $\Ee U_{t-s}(x-y)^p\le M(t-s)$. Taking expectations gives (a). Part (b) is the
+same argument with~\eqref{eq:markovW} and $\Ee W_{s-s'}^p\le C_p$.
+\end{proof}
+
+\subsection{The erased slice}
+Fix $\delta\in(0,1/4)$ and $t>0$, and put
+\[
+a=(1/2-\delta)t,\qquad b=t/2,\qquad \Hh=\sigma\bigl(\omega_{(0,\infty)\setminus(a,b]}\bigr),\qquad G=\Ee[U_t(0)\,|\,\Hh].
+\]
+So $G$ is $U_t(0)$ with the environment in the slab $(a,b]\times\R^d$ averaged out. Write $W^\leftarrow_u=W_u(\rev_{t,0}
+\omega)$ and $\mu^\leftarrow=\mu_{t-b}(\rev_{t,0}\omega)$ for the backward partition functions and endpoint law.
+
+\begin{lemma}\label{lem:G}
+Almost surely,
+\begin{equation}\label{eq:G}
+G=\int\!\!\int\varpi_a(dy)\,\rho(\delta t,z-y)\,\varpi_{t-b}(\rev_{t,0}\omega)(dz)
+=W_a\,W^\leftarrow_{t/2}\int\!\!\int\mu_a(dy)\,\rho(\delta t,z-y)\,\mu^\leftarrow(dz).
+\end{equation}
+The factors $W_a$ and $W^\leftarrow_{t/2}$ are independent, and $G\le\rho(\delta t,0)W_aW^\leftarrow_{t/2}$.
+\end{lemma}
+
+\begin{proof}
+For every path, $e_t(B)=e_a(B)\,e_{(a,b]}(B)\,e_{(b,t]}(B)$. The first and last factors are $\Hh$-measurable, and
+$e_{(a,b]}(B)$ is independent of $\Hh$ with mean one (Lemma~\ref{lem:poisson}(a)). By Fubini for conditional
+expectations of nonnegative variables, $G=\rho(t,0)E^{t,0}[e_a(B)e_{(b,t]}(B)]$. Disintegrating the bridge at times $a$
+and $b$ as in the proof of Lemma~\ref{lem:markov}, this equals
+\[
+\int\!\!\int\rho(a,y)E^{a,y}[e_a(B)]\;\rho(b-a,z-y)\;\rho(t-b,z)E^{(b,z)\to(t,0)}[e_{(b,t]}(B)]\,dy\,dz .
+\]
+Here $\rho(a,y)E^{a,y}[e_a(B)]\,dy=\varpi_a(dy)$, $b-a=\delta t$, and Lemma~\ref{lem:reverse}(ii) identifies the last
+factor. This gives~\eqref{eq:G}. The two masses depend on $\omega_{(0,a]}$ and on $\omega_{[b,t)}$ respectively
+(Lemma~\ref{lem:reverse}(i)), so they are independent. Finally $\rho(\delta t,\cdot)\le\rho(\delta t,0)$.
+\end{proof}
+
+\begin{proposition}\label{prop:slice}
+Assume weak disorder. Put $R=\delta^{1/4}\sqrt t$, let $\mathsf F$ be the path event $\{\sup_{u\in[a,b]}|B_u-B_a|_\infty>R/8\}$
+at time $b$, let $Q_z=Rz+[-2R,2R)^d$ for $z\in\Z^d$, and $S=\sup_z\mu_a(Q_z)$. Put
+\[
+e(\delta,t)=2^{p/2}C_p^{1/2}\bigl(\Ee W_b(\mathsf F)^p\bigr)^{1/2}+4^dC_p\,\Ee\bigl[W_a^pS^{p-1}\bigr].
+\]
+If $t\ge t_1(\delta):=64\varrho^2\delta^{-1/2}$, then
+\begin{equation}\label{eq:slice}
+\Ee U_t(0)^p\le\Ee G^p+e(\delta,t)\,M(t/2).
+\end{equation}
+Moreover $\lim_{\delta\downarrow0}\limsup_{t\to\infty}e(\delta,t)=0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Two paths.} Let $B,B'$ be independent bridges from $(0,0)$ to $(t,0)$ under $E^{t,0}\otimes E^{t,0}$. Then
+$U_t(0)^2=\rho(t,0)^2E^{t,0}\otimes E^{t,0}[e_t(B)e_t(B')]$. Let $\mathsf A$ be the event that the tubes are disjoint
+in the slab, $\tube_{(a,b]}(B)\cap\tube_{(a,b]}(B')=\varnothing$. Split $U_t(0)^2=I_{\rm d}+I_{\rm n}$, where $I_{\rm
+d}$ carries the indicator of $\mathsf A$ and $I_{\rm n}$ that of its complement. Since $p/2\le1$, the map
+$v\mapsto v^{p/2}$ is subadditive and $U_t(0)^p\le I_{\rm d}^{p/2}+I_{\rm n}^{p/2}$.
+
+\emph{Disjoint pairs.} For fixed paths, $e_a,e_{(b,t]}$ of both paths are $\Hh$-measurable, and by
+Lemma~\ref{lem:poisson}(b) the conditional expectation of $e_{(a,b]}(B)e_{(a,b]}(B')$ given $\Hh$ equals
+\[
+\exp(\nu\lambda^2|\tube_{(a,b]}(B)\cap\tube_{(a,b]}(B')|),
+\]
+which is $1$ on $\mathsf A$. Hence
+\[
+\Ee[I_{\rm d}|\Hh]=\rho(t,0)^2E^{t,0}\otimes E^{t,0}\bigl[e_a(B)e_{(b,t]}(B)e_a(B')e_{(b,t]}(B')\one_{\mathsf A}\bigr]
+\le G^2,
+\]
+using the formula $G=\rho(t,0)E^{t,0}[e_a(B)e_{(b,t]}(B)]$ from the proof of Lemma~\ref{lem:G}. By the conditional
+Jensen inequality for the concave map $v\mapsto v^{p/2}$, $\Ee I_{\rm d}^{p/2}\le\Ee(\Ee[I_{\rm d}|\Hh])^{p/2}\le\Ee G^p$.
+
+\emph{Near pairs.} Suppose the tubes meet at some time $u\in(a,b]$, so $|B_u-B'_u|\le2\varrho$, and suppose neither path
+is in $\mathsf F$. Since $t\ge t_1(\delta)$ we have $2\varrho\le R/4$, so
+\[
+|B_a-B'_a|_\infty\le|B_a-B_u|_\infty+|B_u-B'_u|+|B'_u-B'_a|_\infty\le R/8+R/4+R/8=R/2 .
+\]
+Let $z\in\Z^d$ be such that $B_a\in Rz+[-R/2,R/2)^d$. Then $B_a\in Q_z$ and $B'_a-Rz\in[-R,R]^d\subseteq[-2R,2R)^d$, so
+both positions at time $a$ lie in the same cube $Q_z$. Let $D_z$ be the path event $\{B_a\in Q_z\}$ at time $a$. We
+have shown
+\[
+\one_{\mathsf A^c}\le\one_{\mathsf F}(B)+\one_{\mathsf F}(B')+\sum_z\one_{D_z}(B)\one_{D_z}(B') .
+\]
+Hence $I_{\rm n}\le2U_t(\mathsf F,0)U_t(0)+\sum_zU_t(D_z,0)^2$, by the symmetry between $B$ and $B'$. By subadditivity,
+$I_{\rm n}^{p/2}\le2^{p/2}(U_t(\mathsf F,0)U_t(0))^{p/2}+\sum_zU_t(D_z,0)^p$.
+
+\emph{Bounds.} By Cauchy--Schwarz and Lemma~\ref{lem:restricted}(a) with $s=b$, $t-b=t/2$,
+\[
+\Ee(U_t(\mathsf F,0)U_t(0))^{p/2}\le\bigl(\Ee U_t(\mathsf F,0)^p\,\Ee U_t(0)^p\bigr)^{1/2}\le M(t/2)\bigl(\Ee W_b(\mathsf F)^p\,C_p\bigr)^{1/2}.
+\]
+By Lemma~\ref{lem:restricted}(a) and (b), with $s=b$ and $s'=a$,
+\[
+\sum_z\Ee U_t(D_z,0)^p\le M(t/2)\,C_p\sum_z\Ee W_a(D_z)^p=M(t/2)\,C_p\,\Ee\Bigl[W_a^p\sum_z\mu_a(Q_z)^p\Bigr].
+\]
+Every point of $\R^d$ lies in exactly $4^d$ cubes $Q_z$ (in each coordinate, $y\in[Rz_i-2R,Rz_i+2R)$ for exactly four
+integers $z_i$). So $\sum_z\mu_a(Q_z)^p\le S^{p-1}\sum_z\mu_a(Q_z)=4^dS^{p-1}$. Collecting the terms
+gives~\eqref{eq:slice}.
+
+\emph{The error term.} First, $W_b(\mathsf F)\le W_b$, and by Fubini and Lemma~\ref{lem:poisson}(a), $\Ee W_b(\mathsf F)=P(\mathsf F)$. With
+$\vartheta=(q-p)/(q-1)\in(0,1)$ we have $p=\vartheta+(1-\vartheta)q$, so by H\"older's inequality
+\[
+\Ee W_b(\mathsf F)^p\le\bigl(\Ee W_b(\mathsf F)\bigr)^\vartheta\bigl(\Ee W_b(\mathsf F)^q\bigr)^{1-\vartheta}\le P(\mathsf F)^\vartheta C_q^{1-\vartheta}.
+\]
+By Brownian scaling over the time interval $[a,b]$ of length $\delta t$, $P(\mathsf F)=P(\sup_{u\le1}|B_u|_\infty>\delta^{-1/4}/8)
+\le2d\exp(-\delta^{-1/2}/128)$, by the reflection principle and a Gaussian tail bound in each coordinate. This does not
+depend on $t$ and tends to $0$ as $\delta\downarrow0$. Second, apply Lemma~\ref{lem:cubes} with $\alpha=1/2-\delta
+\in[1/4,1/2]$ and $\eta=\delta^{1/4}$; then $Q_z$ is the cube of that lemma. For $\zeta>0$, since $S\le1$,
+\[
+\Ee[W_a^pS^{p-1}]\le(4^d\delta^{d/4}+\zeta)^{p-1}C_p+\Ee\bigl[W_a^p;S>4^d\delta^{d/4}+\zeta\bigr].
+\]
+The last term tends to $0$ as $t\to\infty$, because $(W_a^p)$ is uniformly integrable
+(Proposition~\ref{prop:gain}) and the probability of the event tends to $0$. Letting $\zeta\downarrow0$,
+\[
+\limsup_{t\to\infty}e(\delta,t)\le2^{p/2}C_p^{1/2}C_q^{(1-\vartheta)/2}(2d)^{\vartheta/2}e^{-\vartheta\delta^{-1/2}/256}
++4^dC_p(4^d\delta^{d/4})^{p-1},
+\]
+which tends to $0$ as $\delta\downarrow0$.
+\end{proof}
+
+\begin{theorem}\label{thm:lp}
+Assume weak disorder. Then $\bar m:=\sup_{t>0}\Ee V_t(0)^p<\infty$. Consequently $\sup_{t>0,\,x\in\R^d}\Ee V_t(x)^p=\bar m$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:G}, $\Ee G^p\le\rho(\delta t,0)^p\,\Ee W_a^p\,\Ee(W^\leftarrow_{t/2})^p\le\rho(\delta t,0)^pC_p^2$.
+Since $\Ee U_t(0)^p=\rho(t,0)^pm(t)$ and $M(t/2)=\rho(t/2,0)^pm(t/2)$, dividing~\eqref{eq:slice} by $\rho(t,0)^p$ gives,
+for $t\ge t_1(\delta)$,
+\[
+m(t)\le\delta^{-dp/2}C_p^2+2^{dp/2}e(\delta,t)\,m(t/2).
+\]
+By Proposition~\ref{prop:slice} fix $\delta$ with $2^{dp/2}\limsup_te(\delta,t)<1/2$, and then $t_2\ge t_1(\delta)$
+with $2^{dp/2}e(\delta,t)\le1/2$ for $t\ge t_2$. Put $c_\delta=\delta^{-dp/2}C_p^2$ and
+$\hat m=\max(2c_\delta,e^{\kappa_pt_2})$. By Lemma~\ref{lem:finite}, $m(t)\le\hat m$ for $t\le t_2$. If $m\le\hat m$ on
+$(0,2^{n-1}t_2]$ for some $n\ge1$, then for $t\in(2^{n-1}t_2,2^nt_2]$ we get $m(t)\le c_\delta+\hat m/2\le\hat m$. By
+induction $m\le\hat m$ everywhere, so $\bar m\le\hat m<\infty$. The last statement follows from Lemma~\ref{lem:shear}(ii).
+\end{proof}
+
+\section{The local limit theorem and the half moments}\label{sec:proofs}
+
+\begin{lemma}\label{lem:taylor}
+Let $1<p<2$ and $c_p=p(p-1)/2$. For $x,y\ge0$,
+\[
+x^p-y^p-py^{p-1}(x-y)\ge c_p\,(x-y)^2(x+y)^{p-2},
+\]
+with the right side read as $0$ when $x=y=0$. Consequently, if $X,Y\ge0$ are in $L^p$ and $Y=\Ee[X|\mathcal F]$ for a
+$\sigma$-field $\mathcal F$, then
+\[
+\Ee|X-Y|^p\le c_p^{-p/2}\bigl(\Ee X^p-\Ee Y^p\bigr)^{p/2}\bigl(\Ee(X+Y)^p\bigr)^{1-p/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $x\ne y$, Taylor's formula with integral remainder gives
+$x^p-y^p-py^{p-1}(x-y)=(x-y)^2\int_0^1(1-v)f''(y+v(x-y))\,dv$ with $f''(\xi)=p(p-1)\xi^{p-2}$. Since $\xi\le x+y$ and
+$p-2<0$, $f''(\xi)\ge p(p-1)(x+y)^{p-2}$, and $\int_0^1(1-v)\,dv=1/2$. For the second claim,
+$\Ee[Y^{p-1}(X-Y)]=0$: indeed $Y^{p-1}X$ is integrable by H\"older's inequality and $Y^{p-1}$ is
+$\mathcal F$-measurable. So $\Ee[(X-Y)^2(X+Y)^{p-2}]\le c_p^{-1}(\Ee X^p-\Ee Y^p)$. By H\"older's inequality with
+exponents $2/p$ and $2/(2-p)$,
+\begin{align*}
+\Ee|X-Y|^p&=\Ee\bigl[|X-Y|^p(X+Y)^{-p(2-p)/2}\cdot(X+Y)^{p(2-p)/2}\bigr]\\
+&\le\bigl(\Ee[(X-Y)^2(X+Y)^{p-2}]\bigr)^{p/2}\bigl(\Ee(X+Y)^p\bigr)^{1-p/2},
+\end{align*}
+where the integrand is $0$ on $\{X=Y=0\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ylimit}
+Assume weak disorder and fix $\delta\in(0,1/4)$. Put $Y=G/\rho(t,0)$. Then $\Ee|Y-W_aW^\leftarrow_{t/2}|^p\to0$ as
+$t\to\infty$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:G}, $Y=W_aW^\leftarrow_{t/2}\Phi_t$ with $\Phi_t=\int\!\!\int\mu_a(dy)\,\mu^\leftarrow(dz)\,\rho(\delta
+t,z-y)/\rho(t,0)$. Rescale by $\sqrt t$: with $\pi_t(A)=\mu_a(\sqrt tA)$ and $\pi^\leftarrow_t(A)=\mu^\leftarrow(\sqrt
+tA)$,
+\[
+\Phi_t=\int\!\!\int f_\delta(\hat y,\hat z)\,\pi_t(d\hat y)\,\pi^\leftarrow_t(d\hat z),\qquad
+f_\delta(\hat y,\hat z)=\delta^{-d/2}\exp\bigl(-|\hat z-\hat y|^2/(2\delta)\bigr).
+\]
+So $0\le\Phi_t\le\delta^{-d/2}$. The measure $\mu_a$ has the law of $\mu_{\alpha t}$ with $\alpha=1/2-\delta$, and by
+Lemma~\ref{lem:reverse} $\mu^\leftarrow$ has the law of $\mu_{t/2}$. Given a sequence $t_n\to\infty$, apply
+Lemma~\ref{lem:endpoint} twice to obtain a subsequence along which, almost surely, $\pi_{t_n}\to\mathcal N_{1/2-\delta}$ and
+$\pi^\leftarrow_{t_n}\to\mathcal N_{1/2}$ weakly. Then the product measures converge weakly, and since $f_\delta$ is bounded
+and continuous,
+\[
+\Phi_{t_n}\to\int\!\!\int f_\delta\,d\mathcal N_{1/2-\delta}\,d\mathcal N_{1/2}=(2\pi)^{d/2}\int\rho(\delta,w)\rho(1-\delta,w)\,dw
+=(2\pi)^{d/2}\rho(1,0)=1,
+\]
+because $\hat z-\hat y$ has law $\mathcal N_{1-\delta}$ under the product measure. Hence $\Phi_t\to1$ in probability.
+Finally $\Ee|Y-W_aW^\leftarrow_{t/2}|^p=\Ee[(W_aW^\leftarrow_{t/2})^p|\Phi_t-1|^p]$. Here $|\Phi_t-1|^p\le
+(1+\delta^{-d/2})^p$, and $(W_aW^\leftarrow_{t/2})^p$ is uniformly integrable because
+$\Ee(W_aW^\leftarrow_{t/2})^q=\Ee W_a^q\,\Ee W_{t/2}^q\le C_q^2$ and $q>p$. So the expectation tends to $0$.
+\end{proof}
+
+\begin{proposition}\label{prop:zero}
+Assume weak disorder. Let $l_t,k_t\ge0$ be deterministic with $l_t,k_t\to\infty$ and $l_t+k_t\le t$. Then
+$\Ee|V_t(0)-W_{l_t}\,W_{k_t}(\rev_{t,0}\omega)|^p\to0$.
+\end{proposition}
+
+\begin{proof}
+Write $l=l_t$, $k=k_t$. Fix $\delta\in(0,1/4)$ and let $t\ge t_1(\delta)$. Put $X=V_t(0)=U_t(0)/\rho(t,0)$ and
+$Y=G/\rho(t,0)=\Ee[X|\Hh]$. By the conditional Jensen inequality $\Ee Y^p\le\Ee X^p$, and by~\eqref{eq:slice} and
+Theorem~\ref{thm:lp},
+\[
+0\le\Ee X^p-\Ee Y^p\le e(\delta,t)\,\frac{M(t/2)}{\rho(t,0)^p}=2^{dp/2}e(\delta,t)\,m(t/2)\le2^{dp/2}\bar m\,e(\delta,t).
+\]
+Also $\Ee(X+Y)^p\le2^{p-1}(\Ee X^p+\Ee Y^p)\le2^p\bar m$. Lemma~\ref{lem:taylor} gives
+\[
+\|X-Y\|_p\le c_p^{-1/2}(2^{dp/2}\bar m)^{1/2}(2^p\bar m)^{(2-p)/(2p)}\,e(\delta,t)^{1/2}=:C_*\,e(\delta,t)^{1/2},
+\]
+with $C_*$ independent of $\delta$ and $t$. By Lemma~\ref{lem:Ylimit}, $\|Y-W_aW^\leftarrow_{t/2}\|_p\to0$.
+
+It remains to change the windows. Put $a'=a\wedge l$ and $k'=(t/2)\wedge k$. Write
+\begin{align*}
+W_aW^\leftarrow_{t/2}-W_lW^\leftarrow_k={}&(W_a-W_{a'})W^\leftarrow_{t/2}+W_{a'}(W^\leftarrow_{t/2}-W^\leftarrow_{k'})\\
+&+(W_{a'}-W_l)W^\leftarrow_{k'}+W_l(W^\leftarrow_{k'}-W^\leftarrow_k).
+\end{align*}
+In the four products, the first factor depends on $\omega$ in the time window $(0,a]$, $(0,a']$, $(0,l]$ and $(0,l]$
+respectively, and the second factor on $\omega$ in $[t/2,t)$, $[t/2,t)$, $[t-k',t)$ and $[t-k,t)$ (by
+Lemma~\ref{lem:reverse}(i)). Each pair of windows is disjoint, because $a<t/2$ and $l\le t-k\le t-k'$. So in each
+product the factors are independent, and its $L^p$ norm is the product of the norms. Using
+$\|W_u-W_{u'}\|_p\le2\mathsf d(u\wedge u')$, Lemma~\ref{lem:reverse}(i) and $\|W_u\|_p\le C_p^{1/p}$,
+\[
+\|W_aW^\leftarrow_{t/2}-W_lW^\leftarrow_k\|_p\le4C_p^{1/p}\bigl(\mathsf d(a\wedge l)+\mathsf d((t/2)\wedge k)\bigr)\to0 .
+\]
+Hence $\limsup_t\|V_t(0)-W_lW^\leftarrow_k\|_p\le C_*\limsup_te(\delta,t)^{1/2}$ for every $\delta$, and the right side
+tends to $0$ as $\delta\downarrow0$ by Proposition~\ref{prop:slice}.
+\end{proof}
+
+\begin{lemma}\label{lem:drift}
+Let $u,L\ge0$ and $\xi\in\R^d$. Then
+\[
+\|W_u(\tau_\xi\omega)-W_u(\omega)\|_p\le2\|W_u-W_L\|_p+(e^{L|\xi|^2}-1)^{1/2}e^{\kappa_2L/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\tau_\xi\omega$ has the law of $\omega$, the pair $(W_u,W_L)(\tau_\xi\omega)$ has the law of $(W_u,W_L)(\omega)$,
+so $\|W_u(\tau_\xi\omega)-W_L(\tau_\xi\omega)\|_p=\|W_u-W_L\|_p$. It remains to bound $W_L(\tau_\xi\omega)-W_L(\omega)$.
+By Lemma~\ref{lem:shear}(iii) it equals $E[e_L(B)(\mathcal D_{-\xi,L}(B)-1)]$. By the Cauchy--Schwarz inequality in the
+path variable,
+\[
+|W_L(\tau_\xi\omega)-W_L(\omega)|\le E[e_L(B)^2]^{1/2}\,E[(\mathcal D_{-\xi,L}-1)^2]^{1/2},\qquad
+E[(\mathcal D_{-\xi,L}-1)^2]=e^{L|\xi|^2}-1 .
+\]
+Raise to the power $p$, take $\Ee$, and use Jensen's inequality for the concave map $v\mapsto v^{p/2}$:
+$\Ee E[e_L(B)^2]^{p/2}\le(\Ee E[e_L(B)^2])^{p/2}=e^{\kappa_2Lp/2}$ by Lemma~\ref{lem:poisson}(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:llt}]
+Write $l=l_t$, $k=k_t$, and let $\Psi(\omega)=V_t(0)(\omega)-W_l(\omega)W_k(\rev_{t,0}\omega)$.
+
+(i) Let $x\in\R^d$, $\xi=x/t$, and $\omega'=\tau_{-\xi}\omega$. By Lemma~\ref{lem:shear}(i), $V_t(x)(\omega)=V_t(0)(\omega')$.
+A direct computation gives $\rev_{t,0}\tau_{-\xi}\omega=\sum_i\delta_{(t-t_i,x_i-t_i\xi)}$ and
+$\tau_\xi\rev_{t,x}\omega=\sum_i\delta_{(t-t_i,x_i-x+(t-t_i)\xi)}$, and these agree because $x=t\xi$. Hence
+$V_t(x)-W_l(\tau_{-\xi}\omega)W_k(\tau_\xi\rev_{t,x}\omega)=\Psi(\omega')$. Since $\omega'$ has the law of $\omega$,
+$\Ee|\Psi(\omega')|^p=\Ee|\Psi(\omega)|^p$, which does not depend on $x$ and tends to $0$ by
+Proposition~\ref{prop:zero}.
+
+(ii) Let $|x|\le\varepsilon_tt$, so $|\xi|\le\varepsilon_t$, and put $\tilde\omega=\rev_{t,x}\omega$. By (i) it
+suffices to bound
+\[
+\Delta=\|W_l(\tau_{-\xi}\omega)W_k(\tau_\xi\tilde\omega)-W_l(\omega)W_k(\tilde\omega)\|_p .
+\]
+The variables $W_l(\tau_{-\xi}\omega)$ and $W_l(\omega)$ depend on $\omega_{(0,l]}$. The variables
+$W_k(\tau_\xi\tilde\omega)$ and $W_k(\tilde\omega)$ depend on $\tilde\omega_{(0,k]}$, which is a function of
+$\omega_{[t-k,t)}$, and $\tilde\omega_{(0,t)}$ is a Poisson process with intensity $\nu\,ds\,dx$
+(Lemma~\ref{lem:reverse}). Since $l\le t-k$, the two groups are independent, and
+\[
+\Delta\le\|W_l(\tau_{-\xi}\omega)-W_l\|_p\,\|W_k\|_p+\|W_l\|_p\,\|W_k(\tau_\xi\omega)-W_k\|_p .
+\]
+By Lemma~\ref{lem:drift}, for every fixed $L$,
+\[
+\Delta\le2C_p^{1/p}\Bigl(2\|W_l-W_L\|_p+2\|W_k-W_L\|_p+2(e^{L\varepsilon_t^2}-1)^{1/2}e^{\kappa_2L/2}\Bigr)
+\]
+uniformly in $|x|\le\varepsilon_tt$. As $t\to\infty$, $\|W_l-W_L\|_p$ and $\|W_k-W_L\|_p$ tend to $\|W_\infty-W_L\|_p$, and
+$\varepsilon_t\to0$. So $\limsup_t\sup_{|x|\le\varepsilon_tt}\Delta\le8C_p^{1/p}\|W_\infty-W_L\|_p$, which tends to $0$ as
+$L\to\infty$. Together with (i) this proves (ii). For $|x|\le A\sqrt t$ take $\varepsilon_t=A/\sqrt t$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:prob}]
+Apply Theorem~\ref{thm:llt}(ii) with $l_t=k_t=t/2$ and write $W^{\leftarrow,x}_u=W_u(\rev_{t,x}\omega)$, now for
+$u\in[0,\infty]$, in the two-sided environment. For $Z\in L^p$, $\Ee|Z|^{p/2}\le\|Z\|_p^{p/2}$. Moreover
+\[
+|W_{t/2}W^{\leftarrow,x}_{t/2}-W_\infty W^{\leftarrow,x}_\infty|\le|W_{t/2}-W_\infty|\,W^{\leftarrow,x}_{t/2}
++W_\infty\,|W^{\leftarrow,x}_{t/2}-W^{\leftarrow,x}_\infty| .
+\]
+By the Cauchy--Schwarz inequality, $\Ee(|W_{t/2}-W_\infty|W^{\leftarrow,x}_{t/2})^{p/2}\le\|W_{t/2}-W_\infty\|_p^{p/2}
+C_p^{1/2}$. The process $(W^{\leftarrow,x}_u)_{u\ge0}$ has the law of $(W_u)_{u\ge0}$, since $\rev_{t,x}\omega$ is a
+Poisson process on $\R\times\R^d$ with intensity $\nu\,ds\,dx$. So the second term is bounded in the same way by
+$C_p^{1/2}\|W_{t/2}-W_\infty\|_p^{p/2}$. Both bounds tend to $0$ and do not depend on $x$. Since $v\mapsto v^{p/2}$
+is subadditive, the claim follows. Convergence in $L^{p/2}$ implies convergence in probability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+By Lemma~\ref{lem:shear}(ii), $\Ee V_t(x_t)^{1/2}=\Ee V_t(0)^{1/2}$, so we may take $x_t=0$. By the dichotomy
+\cite[Theorem~3.1.1]{CC}, $\beta$ is in weak or in strong disorder.
+
+\emph{Strong disorder.} Here $W_\infty=0$ almost surely. By Jensen's inequality for the probability density
+$\rho(t,\cdot)$, $W_t^{1/2}=(\int\rho(t,x)V_t(x)\,dx)^{1/2}\ge\int\rho(t,x)V_t(x)^{1/2}dx$. Taking expectations and using
+Lemma~\ref{lem:shear}(ii), $\Ee W_t^{1/2}\ge\Ee V_t(0)^{1/2}\ge0$. The family $(W_t^{1/2})$ is bounded in $L^2$ since
+$\Ee W_t=1$, so it is uniformly integrable, and $W_t^{1/2}\to0$ almost surely. Hence $\Ee W_t^{1/2}\to0$ and
+$\Ee V_t(0)^{1/2}\to0=(\Ee W_\infty^{1/2})^2$.
+
+\emph{Weak disorder.} Let $\Pi=W_{t/2}\,W_{t/2}(\rev_{t,0}\omega)$. Since $|\sqrt u-\sqrt v|\le\sqrt{|u-v|}$ for
+$u,v\ge0$, and by Jensen's inequality,
+\[
+|\Ee V_t(0)^{1/2}-\Ee\Pi^{1/2}|\le\Ee|V_t(0)-\Pi|^{1/2}\le\|V_t(0)-\Pi\|_p^{1/2}\to0
+\]
+by Proposition~\ref{prop:zero}. The two factors of $\Pi$ are independent, and the second has the law of the first, so
+$\Ee\Pi^{1/2}=(\Ee W_{t/2}^{1/2})^2$. Finally $\Ee|W_u^{1/2}-W_\infty^{1/2}|^2\le\Ee|W_u-W_\infty|\to0$ by uniform
+integrability \cite[Proposition~3.2.2]{CC}, so $\Ee W_{t/2}^{1/2}\to\Ee W_\infty^{1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:thresholds}]
+By Theorem~\ref{thm:half} with $x_t=t\xi$, the limit in~\eqref{eq:dir} exists and equals $(\Ee W_\infty^{1/2})^2$. It is
+positive if and only if $\Pp(W_\infty>0)>0$, that is, by the dichotomy, if and only if $\beta$ is in weak disorder. By
+\cite[Theorem~3.1.3]{CC} the set of $\beta\ge0$ in weak disorder contains $[0,\bbeta_c^+)$ and is contained in
+$[0,\bbeta_c^+]$. So its supremum is $\bbeta_c^+$, also when $\bbeta_c^+\in\{0,\infty\}$. The negative side is the
+same.
+\end{proof}
+
+\section{Overlapping infinite factors}\label{sec:overlap}
+
+\subsection{Compensated integrals}
+Let $\bar\omega(ds\,dx)=\omega(ds\,dx)-\nu\,ds\,dx$ be the compensated measure~\cite[(5.1.1)]{CC}. We use predictable
+functions $F(s,x,\omega)$ in the sense of~\cite[Section~5.1]{CC}; a measurable function of $(s,x)$ and of
+$\omega_{(0,s)}$ is predictable. By~\cite[Section~5.1]{CC}, for predictable $f$ that is integrable and square
+integrable on $(0,t]\times\R^d\times\Omega$, $\int f\,d\bar\omega_t$ is a martingale in $t$, so it has mean zero.
+Applying this to $(F\wedge n)\one_{(0,t]\times[-n,n]^d}$ and letting $n\to\infty$ gives, for predictable $F\ge0$,
+\begin{equation}\label{eq:compensator}
+\Ee\int_{(0,t]\times\R^d}F\,d\omega=\nu\,\Ee\int_{(0,t]\times\R^d}F\,ds\,dx .
+\end{equation}
+
+\begin{lemma}\label{lem:bdg}
+Let $1<p_0\le2$ and let $F$ be predictable on $(0,t]\times\R^d$ with $\Ee\int|F|\,ds\,dx<\infty$. Then
+$\mathcal X=\int_{(0,t]\times\R^d}F\,d\bar\omega$ is well defined and
+\[
+\Ee|\mathcal X|^{p_0}\le2^{2-p_0}\,\nu\int\Ee|F(s,x)|^{p_0}\,ds\,dx .
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:compensator}, $\Ee\int|F|\,d\omega<\infty$, so $\Xi_u=\int_{(0,u]\times\R^d}F\,d\omega-\nu\int_{(0,u]
+\times\R^d}F\,ds\,dx$ is almost surely a c\`adl\`ag function of finite variation in $u\in[0,t]$. Its jumps occur at the
+times of the points $(s,x)$ of $\omega$, with size $F(s,x)$, and its continuous part is $-\nu\int F\,dx\,du$. Let
+$f(z)=|z|^{p_0}$, which is $C^1$ with $f'(z)=p_0|z|^{p_0-1}\operatorname{sgn}z$. The map $z\mapsto|z|^{p_0-1}
+\operatorname{sgn}z$ is H\"older of exponent $p_0-1$ with constant $2^{2-p_0}$: for $z,w$ of the same sign this is
+subadditivity of $v\mapsto v^{p_0-1}$, and for opposite signs it is $|z|^{p_0-1}+|w|^{p_0-1}\le2^{2-p_0}(|z|+|w|)^{p_0-1}$.
+Hence
+\begin{align*}
+0\le f(z+h)-f(z)-f'(z)h&=\int_0^1(f'(z+vh)-f'(z))h\,dv\\
+&\le p_02^{2-p_0}|h|^{p_0}\int_0^1v^{p_0-1}dv=2^{2-p_0}|h|^{p_0}.
+\end{align*}
+The change-of-variables formula for c\`adl\`ag functions of finite variation (the finite-variation case of It\^o's
+formula for semimartingales with jumps~\cite[Section~II.5]{IW}) gives
+\[
+f(\Xi_u)=\int_{(0,u]\times\R^d}f'(\Xi_{s-})F(s,x)\,\bar\omega(ds\,dx)+\int_{(0,u]\times\R^d}\mathcal R(s,x)\,\omega(ds\,dx),
+\]
+with $\mathcal R(s,x)=f(\Xi_{s-}+F(s,x))-f(\Xi_{s-})-f'(\Xi_{s-})F(s,x)\in[0,2^{2-p_0}|F(s,x)|^{p_0}]$. Let
+$T_n=\inf\{u:|\Xi_u|\ge n\}$. The integrands $f'(\Xi_{s-})F\one\{s\le T_n\}$ and $\mathcal R\one\{s\le T_n\}$ are
+predictable, and the first satisfies $\Ee\int|f'(\Xi_{s-})F|\one\{s\le T_n\}\,ds\,dx\le p_0n^{p_0-1}\Ee\int|F|<\infty$.
+By~\eqref{eq:compensator} applied to its positive and negative parts, its compensated integral has mean zero. By
+\eqref{eq:compensator} again,
+\[
+\Ee f(\Xi_{t\wedge T_n})=\nu\,\Ee\int_{(0,t\wedge T_n]\times\R^d}\mathcal R\,ds\,dx\le2^{2-p_0}\nu\int\Ee|F|^{p_0}\,ds\,dx .
+\]
+Since $\Xi$ is bounded on $[0,t]$, $T_n>t$ for large $n$, and Fatou's lemma gives the claim for $\mathcal X=\Xi_t$.
+\end{proof}
+
+For $k\ge1$ let $\Delta_k(0,t)=\{(s_1,\dots,s_k):0<s_1<\dots<s_k\le t\}$, and write points of
+$\Delta_k(0,t)\times(\R^d)^k$ as $(\mathbf s,\mathbf x)$. For $f\in L^1(\Delta_k(0,t)\times(\R^d)^k)$ define, as
+in~\cite[(10.3.24)]{CC},
+\[
+I_k(f)=\sum_{J\subseteq\{1,\dots,k\}}(-\nu)^{k-|J|}\int f(\mathbf s,\mathbf x)\prod_{i\in J}\omega(ds_i\,dx_i)
+\prod_{i\notin J}ds_i\,dx_i ,
+\]
+and $I_0(c)=c$ for constants. Since the times are strictly ordered, the points in each term are distinct, and the
+expected $\omega$-integral of $|f|$ over distinct points is $\nu^{|J|}$ times the Lebesgue integral. This is the
+multivariate Mecke formula, obtained by applying the Mecke equation~\cite[Theorem~4.1]{LP}, see~\cite[(2.4.16)]{CC},
+once for each point. Hence every term converges absolutely almost surely and
+$\Ee|I_k(f)|\le(2\nu)^k\|f\|_{L^1}$.
+
+\begin{lemma}\label{lem:multiple}
+Let $1<p_0\le2$, $k\ge0$ and $f\in L^1(\Delta_k(0,t)\times(\R^d)^k)$. Then $\Ee|I_k(f)|^{p_0}\le(2^{2-p_0}\nu)^k\int|f|^{p_0}$.
+\end{lemma}
+
+\begin{proof}
+For $k=0$ there is nothing to prove. For $k\ge1$, separate in the definition the last coordinate according to whether
+$k\in J$. By Fubini (all terms converge absolutely),
+\[
+I_k(f)=\int_{(0,t]\times\R^d}F(s,x)\,\bar\omega(ds\,dx),\qquad F(s,x)=I^{(0,s)}_{k-1}\bigl(f(\cdot\,;(s,x))\bigr),
+\]
+where $I^{(0,s)}_{k-1}$ is the $(k-1)$-fold integral over $\Delta_{k-1}(0,s)$ and $f(\cdot\,;(s,x))$ is $f$ with the
+last coordinate fixed. $F$ is a measurable function of $(s,x)$ and $\omega_{(0,s)}$, hence predictable, and
+$\Ee\int|F|\le(2\nu)^{k-1}\|f\|_{L^1}<\infty$. By Lemma~\ref{lem:bdg} and induction on $k$,
+$\Ee|I_k(f)|^{p_0}\le2^{2-p_0}\nu\int\Ee|F(s,x)|^{p_0}ds\,dx\le(2^{2-p_0}\nu)^k\int|f|^{p_0}$.
+\end{proof}
+
+For $k\ge1$ put $g_k(\mathbf s,\mathbf x)=P(B_{s_i}\in U(x_i)\text{ for }1\le i\le k)$.
+
+\begin{lemma}\label{lem:chaos}
+For every $t>0$, almost surely,
+\[
+W_t=1+\sum_{k\ge1}\lambda^kI_k(g_k),
+\]
+and $\sum_{k\ge1}|\lambda|^k\Ee|I_k(g_k)|<\infty$.
+\end{lemma}
+
+This is the chaos expansion of Cosco~\cite{Cos}, stated as~\cite[Proposition~10.3.10]{CC}; we include a proof of the
+almost sure form we use.
+
+\begin{proof}
+Fix a continuous path $B$ and put $\psi(s,x)=\lambda\one\{x\in U(B_s)\}$. The number $N=\omega(\tube_t(B))$ of points of
+$\omega$ in the tube is Poisson, hence finite almost surely. In the term of $I_k(\psi^{\otimes k})$ indexed by $J$ with
+$|J|=j$, the $\omega$-coordinates run over increasing $j$-tuples of these $N$ points, and the Lebesgue coordinates fill
+the other positions in increasing order. Summing over all $J$ with $|J|=j$, every choice of $j$ points and of an
+increasing $(k-j)$-tuple of Lebesgue times (almost everywhere distinct from the point times) appears exactly once,
+namely for the set $J$ of positions of the points in the merged order. Integrating $x$ over $U(B_s)$ gives $r^d$, so
+\[
+I_k(\psi^{\otimes k})=\sum_{j=0}^k\binom Nj\lambda^j\,\frac{(-\nu\lambda r^dt)^{k-j}}{(k-j)!} .
+\]
+This double series converges absolutely, and summing over $k$ gives $(1+\lambda)^Ne^{-\lambda\nu r^dt}=e_t(B)$. Next
+average over $B$. Since $E[\psi^{\otimes k}]=\lambda^kg_k$ and $\int_{\Delta_k(0,t)}\int g_k\,d\mathbf x\,d\mathbf s=
+r^{dk}t^k/k!$ (integrate $\one\{B_{s_i}\in U(x_i)\}$ over $x_i$), the factorial moment formula gives
+\[
+\Ee\,E\Bigl[\sum_k\sum_J\int|\psi^{\otimes k}|\prod_{i\in J}\omega\prod_{i\notin J}\nu\,ds_i\,dx_i\Bigr]
+=\sum_k\frac{(2\nu|\lambda|r^dt)^k}{k!}<\infty .
+\]
+So, almost surely, Fubini's theorem allows us to exchange $E$ with the sum over $k$ and with the integrals. This gives
+$W_t=E[e_t(B)]=\sum_k\lambda^kI_k(g_k)$, with $I_0(g_0)=1$, and the bound on $\sum_k|\lambda|^k\Ee|I_k(g_k)|$.
+\end{proof}
+
+\subsection{The $L^{p_0}$ bound}
+For $u>0$ let $\phi(u)=\min(1,r^d(2\pi u)^{-d/2})$ and, for $1<p_0<2$,
+\[
+\mathcal J=\mathcal J(p_0,d,r)=\int_0^\infty\phi(u)^{p_0-1}\,du .
+\]
+$\mathcal J$ is finite if and only if $d(p_0-1)/2>1$, that is, $p_0>1+2/d$. Then, with $u_*=r^2/(2\pi)$, $\mathcal J=u_*\bigl(1+
+(d(p_0-1)/2-1)^{-1}\bigr)$. For $d=3$, $r=1$, $p_0=7/4$ this is $\mathcal J=9/(2\pi)$.
+
+\begin{lemma}\label{lem:gk}
+For $k\ge1$ and $1<p_0<2$, $\int_{\Delta_k(0,t)}\int_{(\R^d)^k}g_k^{p_0}\,d\mathbf x\,d\mathbf s\le(r^d\mathcal J)^k$.
+\end{lemma}
+
+\begin{proof}
+Put $s_0=0$, $u_i=s_i-s_{i-1}$ and $g_0=1$. By the Markov property of $B$ at time $s_{k-1}$, the conditional
+probability that $B_{s_k}\in U(x_k)$ given the past is at most $\sup_y\int_{U(x_k)}\rho(u_k,z-y)\,dz\le\phi(u_k)$. Hence
+$g_k\le g_{k-1}\phi(u_k)$, where $g_{k-1}$ is evaluated at the first $k-1$ coordinates. Also $\int g_k\,dx_k=r^dg_{k-1}$.
+Therefore
+\[
+\int g_k^{p_0}\,dx_k\le(g_{k-1}\phi(u_k))^{p_0-1}\int g_k\,dx_k=r^d\phi(u_k)^{p_0-1}g_{k-1}^{p_0}.
+\]
+By induction $\int g_k^{p_0}\,d\mathbf x\le r^{dk}\prod_{i=1}^k\phi(u_i)^{p_0-1}$. The map $\mathbf s\mapsto(u_1,\dots,
+u_k)$ has Jacobian one and maps $\Delta_k(0,t)$ into $(0,\infty)^k$. Integrating gives the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:wd}
+Let $1+2/d<p_0<2$ and suppose $\varsigma:=2^{2-p_0}\nu|\lambda|^{p_0}r^d\mathcal J<1$. Then $\sup_t\|W_t\|_{p_0}\le
+(1-\varsigma^{1/p_0})^{-1}$. In particular $(W_t)$ is uniformly integrable and $\beta$ is in weak disorder.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:chaos}, \ref{lem:multiple} and~\ref{lem:gk}, $\|\lambda^kI_k(g_k)\|_{p_0}\le|\lambda|^k
+(2^{2-p_0}\nu)^{k/p_0}(r^d\mathcal J)^{k/p_0}=\varsigma^{k/p_0}$. The series of Lemma~\ref{lem:chaos} converges almost surely,
+so by Fatou's lemma and Minkowski's inequality $\|W_t\|_{p_0}\le\sum_{k\ge0}\varsigma^{k/p_0}$. Boundedness in
+$L^{p_0}$ implies uniform integrability, hence $\Ee W_\infty=1$ and weak disorder by~\cite[Proposition~3.2.2]{CC}.
+\end{proof}
+
+\subsection{The overlap}
+
+\begin{proposition}\label{prop:overlap}
+Let $d\ge1$ and $\beta\in\R$. For every $t>0$,
+\[
+\Ee\bigl[W_t\cdot W_t(\rev_{t,0}\omega)\bigr]=E\otimes E\Bigl[\exp\Bigl(\nu\lambda^2\int_0^t|U(B_s)\cap U(B'_{t-s})|\,ds
+\Bigr)\Bigr]\ge\exp\Bigl(\bigl(\nu\lambda^22^{-d}r^d-d^2\pi^2/\varrho^2\bigr)t\Bigr),
+\]
+where $B,B'$ are independent Brownian motions started at $0$.
+\end{proposition}
+
+\begin{proof}
+$W_t(\rev_{t,0}\omega)=E[e'(B')]$ with $e'(B')=\exp(\beta\omega(\tilde{\tube})-\lambda\nu r^dt)$, where
+$\tilde{\tube}=\{(s,y):s\in[0,t),\ y\in U(B'_{t-s})\}$ has measure $r^dt$; indeed $(t_i,x_i)$ is counted when
+$t-t_i\in(0,t]$ and $x_i\in U(B'_{t-t_i})$. By Fubini and Lemma~\ref{lem:poisson}(b) with $A=\tube_t(B)$ and
+$A'=\tilde{\tube}$, $\Ee[e_t(B)e'(B')]=\exp(\nu\lambda^2|A\cap A'|)$ and $|A\cap A'|=\int_0^t|U(B_s)\cap U(B'_{t-s})|ds$.
+This is the identity.
+
+For the bound let $\mathsf h=\varrho/(2\sqrt d)$ and let $\mathsf C$ be the event that both $B$ and $B'$ stay in the cube
+$[-\mathsf h,\mathsf h]^d$ during $[0,t]$. On $\mathsf C$, $|B_s|,|B'_{t-s}|\le \mathsf h\sqrt d=\varrho/2$, so both balls $U(B_s)$ and
+$U(B'_{t-s})$ contain the ball of radius $\varrho/2$ centred at $0$, whose volume is $2^{-d}r^d$. Hence the
+expectation is at least $e^{\nu\lambda^22^{-d}r^dt}(E\otimes E)(\mathsf C)$. For a one-dimensional Brownian motion
+$b$ started at $0$, let $\varphi(y)=\cos(\pi y/(2\mathsf h))$ and $T_{\mathsf h}=\inf\{u:|b_u|=\mathsf h\}$. Since
+$\frac12\varphi''=-\frac{\pi^2}{8\mathsf h^2}\varphi$, It\^o's formula~\cite[Section~II.5]{IW} shows that $e^{\pi^2(u\wedge T_{\mathsf h})/(8\mathsf h^2)}
+\varphi(b_{u\wedge T_{\mathsf h}})$ is a bounded martingale. It equals $1$ at $u=0$ and vanishes at $T_{\mathsf h}$, and
+$0\le\varphi\le1$. So $1=e^{\pi^2t/(8\mathsf h^2)}E[\varphi(b_t);T_{\mathsf h}>t]\le e^{\pi^2t/(8\mathsf h^2)}P(T_{\mathsf h}>t)$. The $2d$
+coordinates of $B$ and $B'$ are independent, so $(E\otimes E)(\mathsf C)\ge\exp(-2d\pi^2t/(8\mathsf h^2))=\exp(-d^2\pi^2t/
+\varrho^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:overlap}]
+(a) With $\nu=\lambda^{-\upsilon}$, $\varsigma=2^{2-p_0}\lambda^{p_0-\upsilon}r^d\mathcal J\to0$ as $\lambda\to\infty$, since $\upsilon>p_0$. Choose
+$\lambda_0$ so that $\varsigma<1$ for $\lambda\ge\lambda_0$, and apply Proposition~\ref{prop:wd}.
+
+(b) $\nu\lambda^2=\lambda^{2-\upsilon}\to\infty$, since $\upsilon<2$. Enlarging $\lambda_0$, the exponent
+$c=\lambda^{2-\upsilon}2^{-d}r^d-d^2\pi^2/\varrho^2$ of Proposition~\ref{prop:overlap} is positive for $\lambda\ge\lambda_0$.
+
+(c) Let $\omega$ be two-sided. $W_\infty$ is a function of $\omega_{(0,\infty)}$, and $\omega_{(-\infty,0]}$ is
+independent of $\omega_{(0,\infty)}$. By uniform integrability (part (a)), $\Ee[W_\infty|\G_t]=W_t$, and therefore
+$\Ee[W_\infty|\omega_{(-\infty,t]}]=W_t$. In the same way $W_\infty(\rev_{t,0}\omega)$ is a function of
+$\omega_{(-\infty,t)}$, the process $u\mapsto W_u(\rev_{t,0}\omega)$ is a uniformly integrable martingale for the
+filtration generated by $\omega_{[t-u,t)}$, and $\Ee[W_\infty(\rev_{t,0}\omega)|\omega_{[0,\infty)}]=W_t(\rev_{t,0}\omega)$.
+For nonnegative variables $X,Y$ with $Y$ measurable for a $\sigma$-field $\mathcal F$, $\Ee[XY]=\Ee[\Ee[X|\mathcal F]Y]$.
+Hence
+\[
+\Ee[W_\infty W_\infty(\rev_{t,0}\omega)]=\Ee[W_tW_\infty(\rev_{t,0}\omega)]=\Ee[W_tW_t(\rev_{t,0}\omega)],
+\]
+using first $\mathcal F=\sigma(\omega_{(-\infty,t]})$ and then $\mathcal F=\sigma(\omega_{[0,\infty)})$. The same two
+steps give the other two products. Since $\Ee V_t(0)=1$ (Lemma~\ref{lem:finite}),
+$\Ee|V_t(0)-\Pi_t|\ge\Ee\Pi_t-1\ge e^{ct}-1$.
+
+\emph{The explicit point.} Let $d=3$, $r=1$, $p_0=7/4$, $\lambda=2^{96}$, $\nu=2^{-180}$. Then $\varrho=(3/(4\pi))^{1/3}$,
+$\mathcal J=9/(2\pi)$, $\lambda^{7/4}=2^{168}$ and $\varsigma=2^{1/4}\cdot2^{-12}\cdot9/(2\pi)\le(9/\pi)2^{-12}<1$, so (a) holds
+by Proposition~\ref{prop:wd}. Next $\nu\lambda^2=2^{12}$ and $\nu\lambda^22^{-3}=512$. Since $(1/2)^3=1/8<3/(4\pi)$ we
+have $\varrho>1/2$, so $9\pi^2/\varrho^2<36\pi^2<360$. Hence $c=512-9\pi^2/\varrho^2>152$; numerically
+$9\pi^2/\varrho^2=230.817\ldots$ and $c=281.18\ldots>281$. Parts (b) and (c) follow as above.
+\end{proof}
+
+\begin{remark}
+At the explicit point of Theorem~\ref{thm:overlap}, $\Ee W_t^2\ge\Ee[W_tW_t(\rev_{t,0}\omega)]\to\infty$ by the
+Cauchy--Schwarz inequality and Lemma~\ref{lem:reverse}(i). So $\sup_t\Ee W_t^2=\infty$, the point lies outside the
+$L^2$-region, in particular outside $(\beta_2^-,\beta_2^+)$, and~\cite[Theorem~4.3.1]{CC} does not apply.
+\end{remark}
+
+\section*{Code and data availability}
+The paper uses no data. The script \texttt{check.py} in the repository
+\url{https://github.com/yspennstate/brownian-polymer-poisson-half-moments} evaluates the constants of the explicit point
+in Theorem~\ref{thm:overlap}: the upper bound $2\nu\lambda^{7/4}\mathcal J=2^{3/4}\varsigma$ for $\varsigma$, and
+$\nu\lambda^2/8$, $9\pi^2/\varrho^2$ and $c$. It
+also checks a discrete analogue of the two-replica identity of Lemma~\ref{lem:poisson}(b) on a two-site Markov chain
+with independent Poisson counts, and the Gaussian identity $(2\pi)^{1/2}\int\rho(\delta,w)\rho(1-\delta,w)\,dw=1$ of
+Lemma~\ref{lem:Ylimit} in dimension one by quadrature. It needs only Python~3. The repository's \texttt{README.md}
+lists what the script prints.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 2 December 2026 Codex
+agents (OpenAI, model gpt-6.2-astra), working on a list of open problems, proposed Theorems~\ref{thm:half},
+\ref{thm:llt} and~\ref{thm:overlap} and their proofs, with numerical checks of the constants. On 3 December 2026 two
+other AI agents audited these arguments against~\cite{CC} and found no error. In December 2026 Claude Opus~5.5 agents
+(Anthropic), working in Claude Code, re-derived the arguments against the source, wrote the proofs out in full and wrote
+the paper. An AI referee (Claude Opus~5.5, working in Claude Code) then read the paper and its two revisions. The model was introduced by Nobuo Yoshida and first appears in~\cite{CY05}. The survey of the model, the
+directional thresholds and the first conjecture are due to Comets and Cosco~\cite{CC}, who recall the second as a
+long-standing conjecture. The local limit theorem in the $L^2$-region is due to
+Vargas~\cite{Var}, after Sina\u\i~\cite{Sin}, and the chaos expansion to Cosco~\cite{Cos}. The moment bound in weak disorder for lattice
+environments bounded above is due to Junk~\cite[Theorem~1.1]{Jun22}, as cited in~\cite[Theorem~B]{Jun21}, and the
+role of the overshoot at a first passage time is described by Junk and Lacoin~\cite[Section~2.3]{JL24}; a stopping
+argument of the same kind, with bounded overshoot, appears in~\cite[proof of Lemma~4.3, (22)--(23)]{JLsd}. Integrating
+out the environment in the middle of the polymer goes back to the $L^2$-phase argument of Sina\u\i~\cite{Sin}
+(see~\cite[Section~1.4]{Jun23}); beyond the $L^2$-phase, erasing the environment in a time slice is one of the main
+ideas of~\cite{Jun23}, and the inductive scheme that Sections~\ref{sec:slice} and~\ref{sec:proofs} adapt is due to
+Junk and Lacoin~\cite[Section~2]{JL}. Theorems~\ref{thm:half}, \ref{thm:llt} and~\ref{thm:overlap} are, as far as
+we know, new. The author chose the line of problems and directed the work, and is responsible for every mathematical
+claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{longtable}{p{0.27\linewidth}p{0.65\linewidth}}
+\toprule
+$d$, $\nu$, $r$, $\beta$, $\lambda$ & dimension, Poisson intensity, ball parameter ($|U|=r^d$), inverse temperature,
+$e^\beta-1$\\
+$v_d$, $\varrho$, $U(y)$ & volume of the unit ball, radius $v_d^{-1/d}r$, closed ball of radius $\varrho$ at $y$\\
+$\omega$, $\Pp$, $\Ee$, $\omega_I$, $\G_t$ & the environment, its law and expectation, restriction to $I\times\R^d$,
+$\sigma(\omega_{(0,t]})$\\
+$B$, $P$, $E$, $E^{t,x}$ & Brownian motion from $0$, its law and expectation, bridge from $(0,0)$ to $(t,x)$\\
+$\tube_I(B)$, $e_I(B)$, $e_t(B)$ & tube of $B$ over $I$, normalised weight, $e_{(0,t]}(B)$\\
+$\rho(t,x)$ & heat kernel $(2\pi t)^{-d/2}e^{-|x|^2/2t}$\\
+$W_t$, $W_\infty$ & normalised point-to-level partition function and its limit\\
+$V_t(x)$, $U_t(x)$ & normalised point-to-point partition function, $\rho(t,x)V_t(x)$\\
+$W_t(D)$, $\varpi_t^D$, $U_t(D,x)$, $\mu_t$ & restricted mass, restricted endpoint measure and density, endpoint law\\
+$\theta_{s,y}$, $\rev_{t,x}$, $\tau_\xi$ & space-time shift, time reversal from $(t,x)$, shear\\
+$\mathcal D_{h,L}$ & Cameron--Martin density $\exp(h\cdot B_L-L|h|^2/2)$\\
+$\bbeta_c^\pm$, $\bbeta_c^{\pm,\mathrm{dir}}$, $\beta_c^\pm$, $\beta_2^\pm$ & weak/strong disorder, directional,
+free-energy, and $L^2$ thresholds\\
+$W_n$, $p^*(\beta)$ & lattice partition function, $\sup\{q>1:\sup_n\Ee W_n^q<\infty\}$ (Introduction only)\\
+$\mathcal E_t(x)$ & error term in~\eqref{eq:llt}\\
+$W_t^{\mathrm{dir},\xi}$ & $V_t(t\xi)$\\
+$\kappa_q$ & $\nu r^d(e^{q\beta}-1-q\lambda)$\\
+$\mathcal N_\alpha$ & centred Gaussian law with covariance $\alpha I$\\
+$\mathbf c$, $\mathbf u_i$, $\pi_t$, $\hat\pi_n$ & vectors in~\eqref{eq:clt}, unit vectors, rescaled endpoint laws (Lemma~\ref{lem:endpoint})\\
+$Q_z$, $S_t$, $\eta$, $\zeta$, $\Lambda$, $\Gamma_\Lambda$ & cubes, maximal cube mass, cube scale, small number, level,
+closed set $\{|y|_\infty\ge\Lambda\}$ (Lemma~\ref{lem:cubes})\\
+$K$, $L$, $\sigma_L$, $\sigma_n$ & $\max(1,e^\beta)$, level, first time $W>L$, dyadic approximations
+(Section~\ref{sec:gain})\\
+$q$, $p$, $C_u$, $\|\cdot\|_u$, $\mathsf d(u)$ & moment exponents, $\sup_t\Ee W_t^u$, $L^u$ norm,
+$\sup_{u'\ge u}\|W_{u'}-W_\infty\|_p$\\
+$m(t)$, $M(t)$, $\bar m$, $\hat m$, $c_\delta$, $t_2$ & $\Ee V_t(0)^p$, $\sup_x\Ee U_t(x)^p$, $\sup_tm(t)$, and the
+bound and constants of the proof of Theorem~\ref{thm:lp}\\
+$\delta$, $a$, $b$, $\Hh$, $G$ & slab width, $(1/2-\delta)t$, $t/2$, $\sigma$-field outside the slab, $\Ee[U_t(0)|\Hh]$\\
+$W^\leftarrow_u$, $\mu^\leftarrow$ & backward partition function and endpoint law from $(t,0)$\\
+$R$, $\mathsf F$, $Q_z$, $D_z$, $S$ & $\delta^{1/4}\sqrt t$, large-increment event, cubes, cube events, maximal cube mass\\
+$\mathsf A$, $I_{\rm d}$, $I_{\rm n}$ & disjoint-tube event, disjoint and near parts of $U_t(0)^2$\\
+$e(\delta,t)$, $t_1(\delta)$, $\vartheta$ & error term of~\eqref{eq:slice}, its threshold time, interpolation exponent\\
+$X$, $Y$, $\Phi_t$, $f_\delta$, $c_p$, $C_*$ & quantities of Section~\ref{sec:proofs}\\
+$l_t$, $k_t$, $\varepsilon_t$ & window lengths, endpoint scale in Theorem~\ref{thm:llt}(ii)\\
+$\bar\omega$, $I_k$, $\Delta_k(0,t)$, $g_k$ & compensated measure, multiple integrals, ordered simplex, Brownian
+visit probabilities\\
+$F$, $\mathcal X$, $\Xi_u$, $\mathcal R$, $T_n$ & predictable integrand, its compensated integral, the integral up to
+time $u$, Taylor remainder, localising times (Lemma~\ref{lem:bdg})\\
+$J$, $\psi$ & index set in the definition of $I_k$, the weight $\lambda\one\{x\in U(B_s)\}$ (Lemma~\ref{lem:chaos})\\
+$p_0$, $\upsilon$, $\lambda_0$, $\phi$, $\mathcal J$, $\varsigma$ & parameters and constants of Section~\ref{sec:overlap}\\
+$\mathsf h$, $\mathsf C$, $b$, $T_{\mathsf h}$, $c$ & cube half-side, confinement event, one-dimensional Brownian motion,
+its exit time from $[-\mathsf h,\mathsf h]$, growth rate\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{CC} F.~Comets and C.~Cosco, \emph{Brownian Polymers in Poissonian Environment: a survey},
+\arxiv{1805.10899}v2 [math.PR], 2023.
+\bibitem{Cos} C.~Cosco, \emph{The intermediate disorder regime for Brownian directed polymers in Poisson environment},
+Indag. Math. (N.S.) \textbf{30} (2019), no.~5, 805--839.
+\bibitem{CY05} F.~Comets and N.~Yoshida, \emph{Brownian directed polymers in random environment}, Comm. Math. Phys.
+\textbf{254} (2005), no.~2, 257--287.
+\bibitem{IW} N.~Ikeda and S.~Watanabe, \emph{Stochastic differential equations and diffusion processes}, Second
+Edition, Kodansha scientific books, North-Holland, 1989.
+\bibitem{JL} S.~Junk and H.~Lacoin, \emph{Local limit theorem for directed polymers in a random environment in the
+full weak disorder regime}, \arxiv{2611.02998}v1 [math.PR], 2 November 2026.
+\bibitem{JLsd} S.~Junk and H.~Lacoin, \emph{Strong disorder and very strong disorder are equivalent for directed
+polymers}, Ann. Sci. \'Ec. Norm. Sup\'er. (2026), doi:10.24033/asens.1849, \arxiv{2402.02562}v3 [math.PR], 2025.
+\bibitem{JLcp} S.~Junk and H.~Lacoin, \emph{Coincidence of critical points for directed polymers for general
+environments and random walks}, Orbita Math. \textbf{3} (2026), no.~1, 89--125, doi:10.2140/om.2026.3.89,
+\arxiv{2502.04113}v2 [math.PR], 2025.
+\bibitem{JL24} S.~Junk and H.~Lacoin, \emph{The tail distribution of the partition function for directed polymers in
+the weak disorder phase}, \arxiv{2405.04335}v3 [math.PR], 2025.
+\bibitem{Jun21} S.~Junk, \emph{Stability of weak disorder phase for directed polymer with applications to limit
+theorems}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{20} (2023), 861--883, doi:10.30757/ALEA.v20-31,
+\arxiv{2105.04082}.
+\bibitem{Jun22} S.~Junk, \emph{New characterization of the weak disorder phase of directed polymers in bounded random
+environments}, Comm. Math. Phys. \textbf{389} (2022), no.~2, 1087--1097; as cited in~\cite{Jun21}.
+\bibitem{Jun23} S.~Junk, \emph{Local limit theorem for directed polymers beyond the $L^2$-phase}, J. Eur. Math.
+Soc., May 2025, as listed in~\cite{JL}; \arxiv{2307.05097}v3 [math.PR], 2025.
+\bibitem{KS} I.~Karatzas and S.~E.~Shreve, \emph{Brownian motion and stochastic calculus}, 2nd ed., Springer-Verlag
+(New York), 1991.
+\bibitem{LP} G.~Last and M.~Penrose, \emph{Lectures on the Poisson process}, Cambridge University Press (IMS
+Textbook), 2017.
+\bibitem{Sin} Ya.~G.~Sinai, \emph{A remark concerning random walks with random potentials}, Fund. Math. \textbf{147}
+(1995), no.~2, 173--180.
+\bibitem{Var} V.~Vargas, \emph{A local limit theorem for directed polymers in random media: the continuous and the
+discrete case}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{42} (2006), no.~5, 521--534, \arxiv{math/0503596}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
